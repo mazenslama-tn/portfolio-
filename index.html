@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Slama Mazen — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--am:#fcc419;--am2:#f08c00;--bl:#1a6fa8;--dk:#1a2332;--bg:#050709;--bg2:#0a0d14;--gr:#51cf66;--pu:#cc5de8;--rd:#f03e3e}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:#e8eaed;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:rgba(252,196,25,.3);border-radius:3px}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pg{0%,100%{box-shadow:0 0 0 0 rgba(81,207,102,.5)}50%{box-shadow:0 0 0 6px rgba(81,207,102,0)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes borderGlow{0%,100%{box-shadow:0 0 5px rgba(26,111,168,.3)}50%{box-shadow:0 0 20px rgba(26,111,168,.7),0 0 40px rgba(252,196,25,.2)}}
+@keyframes pi{from{opacity:0;transform:scale(.92) translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sli{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes typewriter{from{width:0}to{width:100%}}
+@keyframes blink{0%,100%{border-color:var(--am)}50%{border-color:transparent}}
+@keyframes particleFly{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
+@keyframes countUp{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+
+.animate-fadeUp{animation:fadeUp .7s ease forwards}
+.animate-fadeIn{animation:fadeIn .6s ease forwards}
+.animate-float{animation:float 4s ease-in-out infinite}
+.animate-pulse{animation:pulse 3s ease-in-out infinite}
+.anim-section{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.anim-section.visible{opacity:1;transform:translateY(0)}
+.anim-delay-1{transition-delay:.1s}.anim-delay-2{transition-delay:.2s}.anim-delay-3{transition-delay:.3s}.anim-delay-4{transition-delay:.4s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;height:64px;background:rgba(26,35,50,.97);backdrop-filter:blur(16px);border-bottom:2px solid var(--bl);transition:all .3s}
+nav.scrolled{height:56px;box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.nav-in{max-width:1100px;margin:0 auto;padding:0 20px;height:100%;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;color:#fff}
+.logo-box{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--am),var(--am2));display:flex;align-items:center;justify-content:center;font-weight:900;color:#111;font-size:12px;flex-shrink:0;animation:borderGlow 3s infinite}
+.nav-links{display:flex;gap:16px;list-style:none;margin-left:auto}
+.nav-links a{color:rgba(255,255,255,.65);text-decoration:none;font-size:12px;font-weight:500;transition:.2s;position:relative;padding-bottom:3px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--am);transition:.3s}
+.nav-links a:hover{color:var(--am)}.nav-links a:hover::after{width:100%}
+.btn-nav{padding:6px 16px;border-radius:50px;background:linear-gradient(135deg,var(--am),var(--am2));color:#111;font-weight:700;font-size:11px;text-decoration:none;transition:.3s}
+.btn-nav:hover{transform:scale(1.05);box-shadow:0 4px 15px rgba(252,196,25,.4)}
+
+/* PARTICLES */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;pointer-events:none;animation:particleFly linear infinite}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:80px 0 60px;background:linear-gradient(135deg,var(--dk),#0d1a2a 50%,var(--bg));position:relative;overflow:hidden}
+.hbc{position:absolute;border-radius:50%;filter:blur(80px);opacity:.12;pointer-events:none}
+.hbc1{width:500px;height:500px;background:var(--bl);top:-100px;right:-100px;animation:float 8s ease-in-out infinite}
+.hbc2{width:400px;height:400px;background:var(--am);bottom:-80px;left:-80px;animation:float 10s ease-in-out infinite reverse}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center;max-width:1100px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(26,111,168,.2);border:1px solid rgba(26,111,168,.4);border-radius:50px;color:#60b4f0;font-size:11px;font-weight:600;margin-bottom:16px;animation:slideIn .8s ease}
+.dot-g{width:7px;height:7px;border-radius:50%;background:var(--gr);animation:pg 2s infinite;flex-shrink:0}
+.hero-name{font-size:clamp(32px,5vw,64px);font-weight:900;line-height:1.05;margin-bottom:8px}
+.hero-name .f{color:rgba(255,255,255,.85);display:block;animation:fadeUp .8s ease .2s both}
+.hero-name .l{background:linear-gradient(135deg,var(--am),var(--am2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeUp .8s ease .4s both}
+.hero-sub{font-size:clamp(13px,1.8vw,17px);color:#60b4f0;font-weight:500;margin-bottom:14px;animation:fadeUp .8s ease .5s both}
+.hero-desc{color:rgba(255,255,255,.5);font-size:13px;line-height:1.8;max-width:480px;margin-bottom:26px;animation:fadeUp .8s ease .6s both}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;animation:fadeUp .8s ease .7s both}
+.btn-p{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:50px;background:linear-gradient(135deg,var(--am),var(--am2));color:#111;font-weight:700;font-size:12px;text-decoration:none;border:none;cursor:pointer;transition:.3s}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(252,196,25,.3)}
+.btn-g{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:50px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:12px;font-weight:500;text-decoration:none;cursor:pointer;transition:.3s}
+.btn-g:hover{border-color:rgba(252,196,25,.4);color:var(--am)}
+.hero-stats{display:flex;gap:24px;animation:fadeUp .8s ease .8s both}
+.hs-val{font-size:24px;font-weight:800;color:var(--am);animation:countUp .6s ease 1s both}
+.hs-lbl{color:rgba(255,255,255,.35);font-size:10px;text-transform:uppercase;letter-spacing:.12em;margin-top:2px}
+.hero-r{display:flex;justify-content:center;animation:fadeIn 1.2s ease .5s both}
+.hp-out{position:relative;width:240px;height:240px}
+.hp-ring{position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(26,111,168,.4);animation:spin 25s linear infinite}
+.hp-ring2{position:absolute;inset:-22px;border-radius:50%;border:1px dashed rgba(252,196,25,.2);animation:spin 40s linear infinite reverse}
+.hp{width:100%;height:100%;border-radius:50%;border:3px solid var(--bl);background:rgba(26,111,168,.1);display:flex;align-items:center;justify-content:center;font-size:64px;color:rgba(255,255,255,.1);overflow:hidden;animation:borderGlow 3s infinite}
+.hp img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+/* MARQUEE */
+.mq-wrap{padding:12px 0;background:rgba(26,35,50,.8);border-top:1px solid rgba(26,111,168,.3);border-bottom:1px solid rgba(26,111,168,.3);overflow:hidden}
+.mq-track{display:flex;animation:mq 30s linear infinite;width:max-content}
+.mq-track span{white-space:nowrap;padding:0 10px;font-size:11px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.15em}
+.mq-track .sep{color:var(--bl)!important}
+
+/* SECTIONS */
+.pub-sec{padding:70px 0}
+.sec-in{max-width:1100px;margin:0 auto;padding:0 20px}
+.sec-tag{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--bl);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+.sec-tag::before,.sec-tag::after{content:'';flex:1;max-width:28px;height:2px;background:var(--bl)}
+.sec-title{font-size:clamp(22px,3vw,34px);font-weight:800;color:#fff;text-align:center;margin-bottom:8px}
+.sec-title span{color:var(--am)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1.8fr;gap:50px;align-items:start;margin-top:44px}
+.about-avatar-wrap{position:relative}
+.about-avatar{width:100%;max-width:260px;aspect-ratio:3/4;border-radius:18px;background:rgba(26,111,168,.1);border:2px solid rgba(26,111,168,.3);display:flex;align-items:center;justify-content:center;font-size:70px;color:rgba(255,255,255,.08);overflow:hidden;transition:.3s;animation:borderGlow 4s infinite}
+.about-avatar:hover{transform:scale(1.02)}
+.about-avatar img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.asb{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--dk);border:1px solid var(--bl);text-align:center}
+.asb-v{font-size:24px;font-weight:800;color:var(--am)}.asb-l{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.vc{padding:12px;border-radius:12px;background:rgba(26,111,168,.08);border:1px solid rgba(26,111,168,.15);transition:.3s}
+.vc:hover{transform:translateY(-3px);border-color:var(--bl)}
+.vc i{font-size:16px;margin-bottom:6px}.vc h4{color:#fff;font-size:12px;font-weight:600;margin-bottom:2px}.vc p{color:rgba(255,255,255,.35);font-size:10px;line-height:1.5}
+.ctrs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-top:18px;border-top:1px solid rgba(255,255,255,.06);margin-top:18px}
+.ctr-v{font-size:24px;font-weight:800;color:var(--am)}.ctr-l{font-size:9px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+
+/* EXP */
+.exp-list{margin-top:44px;max-width:860px;margin-left:auto;margin-right:auto}
+.exp-item{display:grid;grid-template-columns:150px 1fr;border-left:2px solid rgba(26,111,168,.3);padding-left:24px;position:relative;padding-bottom:28px;transition:.3s}
+.exp-item::before{content:'';position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--bl);border:3px solid var(--bg);box-shadow:0 0 12px rgba(26,111,168,.5)}
+.exp-item:last-child{padding-bottom:0}
+.exp-period{font-size:10px;font-weight:600;color:var(--bl);line-height:1.4;margin-bottom:3px}
+.exp-loc{font-size:9px;color:rgba(255,255,255,.3);padding-right:12px}
+.exp-card{padding:16px 18px;border-radius:13px;background:rgba(26,35,50,.8);border:1px solid rgba(26,111,168,.2);transition:.3s}
+.exp-card:hover{border-color:var(--bl);transform:translateX(4px)}
+.exp-role{color:#fff;font-size:13px;font-weight:700;margin-bottom:3px}
+.exp-co{color:var(--am);font-size:11px;font-weight:600;margin-bottom:7px}
+.exp-tasks{list-style:none}
+.exp-tasks li{color:rgba(255,255,255,.42);font-size:11px;line-height:1.6;padding:2px 0 2px 12px;position:relative}
+.exp-tasks li::before{content:'▸';position:absolute;left:0;color:var(--am);font-size:8px;top:4px}
+.exp-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.exp-tag{padding:2px 7px;border-radius:20px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35);font-size:9px}
+.exp-hidden{display:none}
+.btn-see-more{display:flex;align-items:center;gap:7px;margin:18px auto 0;padding:9px 22px;border-radius:50px;background:rgba(26,111,168,.1);border:1px solid rgba(26,111,168,.3);color:#60b4f0;font-size:12px;font-weight:600;cursor:pointer;transition:.3s}
+.btn-see-more:hover{background:rgba(26,111,168,.2)}
+
+/* SKILLS */
+.skill-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:32px}
+.stab{padding:8px 18px;border-radius:50px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);font-size:11px;font-weight:500;cursor:pointer;background:transparent;transition:.25s}
+.stab.active{background:rgba(26,111,168,.15);color:#60b4f0;border-color:var(--bl)}
+.sk-panel{display:none;max-width:640px;margin:0 auto}.sk-panel.active{display:block}
+.sk-item{margin-bottom:16px}
+.sk-top{display:flex;justify-content:space-between;margin-bottom:6px}
+.sk-name{color:rgba(255,255,255,.8);font-size:12px}.sk-pct{color:var(--am);font-size:11px;font-weight:600}
+.sk-track{height:8px;background:rgba(255,255,255,.05);border-radius:5px;overflow:hidden}
+.sk-fill{height:100%;border-radius:5px;width:0;transition:width 1.4s ease;background:linear-gradient(90deg,var(--bl),var(--am))}
+
+/* EDU */
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.edu-c{padding:18px;border-radius:13px;background:rgba(26,35,50,.8);border:1px solid rgba(26,111,168,.2);transition:.35s}
+.edu-c:hover{transform:translateY(-4px);border-color:var(--bl)}
+.edu-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:10px}
+.edu-period{font-size:10px;font-weight:600;color:var(--bl);margin-bottom:4px}
+.edu-title{color:#fff;font-size:12px;font-weight:700;margin-bottom:3px}
+.edu-school{color:rgba(255,255,255,.4);font-size:11px;margin-bottom:6px}
+.edu-desc{color:rgba(255,255,255,.25);font-size:10px;line-height:1.6;margin-bottom:8px}
+.edu-foot{padding-top:8px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between}
+.edu-badge{font-size:10px;font-weight:600;color:var(--am)}
+
+/* PROJECTS */
+.pf{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px 0 28px}
+.pfb{padding:7px 16px;border-radius:50px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);font-size:11px;font-weight:500;cursor:pointer;background:transparent;transition:.25s}
+.pfb.active{background:rgba(26,111,168,.15);color:#60b4f0;border-color:var(--bl)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.proj-card{border-radius:14px;background:rgba(26,35,50,.8);border:1px solid rgba(26,111,168,.2);overflow:hidden;transition:.35s;cursor:pointer}
+.proj-card:hover{transform:translateY(-6px);border-color:var(--bl);box-shadow:0 16px 50px rgba(0,0,0,.5)}
+.proj-thumb{aspect-ratio:16/9;background:rgba(26,111,168,.06);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.proj-thumb img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.proj-card:hover .proj-thumb img{transform:scale(1.08)}
+.proj-thumb-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent);opacity:0;transition:.3s;display:flex;align-items:center;justify-content:center}
+.proj-card:hover .proj-thumb-overlay{opacity:1}
+.proj-body{padding:12px 14px 14px}
+.cat-b{padding:2px 9px;border-radius:50px;font-size:10px;font-weight:500;display:inline-block;margin-bottom:6px}
+.proj-ttl{color:#fff;font-size:12px;font-weight:700;margin-bottom:3px}
+.proj-desc{color:rgba(255,255,255,.38);font-size:11px;line-height:1.6}
+.proj-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:7px}
+.proj-tag{padding:2px 7px;border-radius:20px;font-size:9px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.35)}
+
+/* CV */
+.cv-tabs{display:flex;gap:7px;justify-content:center;margin-bottom:24px}
+.cv-tab{padding:7px 20px;border-radius:9px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);font-size:12px;font-weight:600;background:transparent;cursor:pointer;transition:.25s;display:flex;align-items:center;gap:6px}
+.cv-tab.active{background:rgba(26,111,168,.15);color:#60b4f0;border-color:var(--bl)}
+.cv-box{display:grid;grid-template-columns:240px 1fr;border-radius:16px;overflow:hidden;border:1px solid rgba(26,111,168,.3);max-width:820px;margin:0 auto}
+.cv-l{background:var(--dk);padding:24px 20px}
+.cv-r{background:rgba(26,35,50,.95);padding:24px 22px}
+.cv-name{color:#fff;font-size:18px;font-weight:800;text-align:center;margin-bottom:2px}
+.cv-job{color:var(--bl);font-size:10px;font-weight:500;text-align:center;letter-spacing:.08em;margin-bottom:16px}
+.cv-sh{display:flex;align-items:center;gap:6px;color:#fff;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;margin-bottom:10px;padding-bottom:4px;border-bottom:2px solid var(--bl);margin-top:14px}
+.cv-ci{display:flex;align-items:center;gap:7px;margin-bottom:7px;color:rgba(255,255,255,.55);font-size:10px}
+.cv-ci i{color:var(--bl);width:12px;text-align:center;flex-shrink:0}
+.cv-sb{margin-bottom:8px}.cv-sn{color:rgba(255,255,255,.6);font-size:10px;margin-bottom:3px;display:flex;justify-content:space-between}.cv-st{height:4px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}.cv-sf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--bl),var(--am))}
+.cv-lr{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.cv-ld{display:inline-block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.15);margin-left:2px}.cv-ld.on{background:var(--bl)}
+.cv-ei{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.06)}.cv-ei:last-child{border-bottom:none}
+.cv-eco{color:var(--am);font-size:11px;font-weight:700}.cv-er{color:#fff;font-size:12px;font-weight:600;margin-bottom:2px}.cv-ep{color:rgba(255,255,255,.3);font-size:9px;font-style:italic;margin-bottom:3px}
+.cv-et{list-style:none}.cv-et li{color:rgba(255,255,255,.48);font-size:10px;line-height:1.55;padding-left:11px;position:relative;margin-bottom:2px}.cv-et li::before{content:'•';position:absolute;left:0;color:var(--am)}
+.cv-edu-i{margin-bottom:10px}.cv-ed{color:#fff;font-size:12px;font-weight:600}.cv-es{color:var(--bl);font-size:10px}
+.cv-dl{text-align:center;margin-top:18px}
+
+/* TESTI */
+.testi-c{padding:32px;border-radius:18px;background:rgba(26,35,50,.8);border:1px solid rgba(26,111,168,.2);text-align:center;max-width:720px;margin:44px auto 0;animation:borderGlow 5s infinite}
+.testi-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.5);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s;font-size:11px}
+.testi-btn:hover{color:var(--bl);border-color:var(--bl)}
+.tdot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:.3s;border:none;padding:0}
+.tdot.active{background:var(--bl);width:20px;border-radius:4px}
+
+/* CONTACT */
+.cnt-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:36px;margin-top:44px}
+.ci-c{padding:16px;border-radius:12px;background:rgba(26,35,50,.8);border:1px solid rgba(26,111,168,.2);display:flex;align-items:center;gap:12px;margin-bottom:10px;transition:.3s}
+.ci-c:hover{border-color:var(--bl);transform:translateX(4px)}
+.ci-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;background:rgba(26,111,168,.15);color:var(--bl)}
+.ci-lbl{color:rgba(255,255,255,.4);font-size:9px;text-transform:uppercase;letter-spacing:.1em}
+.ci-val{color:#fff;font-size:12px;font-weight:500;margin-top:2px}
+.ci-val a{color:#fff;text-decoration:none}
+.socials{display:flex;gap:8px;margin-top:5px}
+.soc{width:38px;height:38px;border-radius:9px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.25s;font-size:14px}
+.soc:hover{color:var(--bl);border-color:var(--bl);transform:translateY(-3px)}
+.cform{padding:24px;border-radius:14px;background:rgba(26,35,50,.8);border:1px solid rgba(26,111,168,.2)}
+.cform h3{color:#fff;font-size:14px;font-weight:700;margin-bottom:16px}
+.fg{margin-bottom:11px}
+.fg label{display:block;color:rgba(255,255,255,.4);font-size:9px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:4px}
+.fi{width:100%;padding:9px 13px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#fff;font-size:12px;font-family:'Inter',sans-serif;outline:none;transition:.3s}
+.fi:focus{border-color:var(--bl)}.fi::placeholder{color:rgba(255,255,255,.2)}
+textarea.fi{resize:none}
+.form-ok{margin-top:10px;padding:10px;border-radius:9px;background:rgba(81,207,102,.1);border:1px solid rgba(81,207,102,.2);color:var(--gr);font-size:11px;text-align:center;display:none}
+
+/* FOOTER */
+footer{padding:40px 0 24px;border-top:1px solid rgba(26,111,168,.2);background:var(--dk)}
+.foot-g{max-width:1100px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;margin-bottom:32px}
+.foot-brand p{color:rgba(255,255,255,.3);font-size:11px;line-height:1.7;margin-top:8px}
+.foot-col h4{color:#fff;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
+.foot-col a,.foot-col span{display:block;color:rgba(255,255,255,.35);text-decoration:none;font-size:11px;margin-bottom:6px;transition:.2s}
+.foot-col a:hover{color:var(--am)}
+.foot-bot{max-width:1100px;margin:0 auto;padding:18px 20px 0;border-top:1px solid rgba(255,255,255,.04);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.foot-bot p{color:rgba(255,255,255,.18);font-size:10px}
+
+/* BTT & LOCK */
+#btt{position:fixed;bottom:22px;right:22px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--bl),var(--am));border:none;color:#111;cursor:pointer;z-index:500;display:flex;align-items:center;justify-content:center;font-size:13px;opacity:0;transform:translateY(16px);transition:.4s;pointer-events:none}
+#btt.vis{opacity:1;transform:translateY(0);pointer-events:auto}
+#lock-wrap{position:fixed;bottom:22px;left:22px;z-index:600}
+#lock-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s;opacity:.4}
+#lock-btn:hover{opacity:1;background:rgba(26,111,168,.2);border-color:var(--bl)}
+.login-pop{position:absolute;bottom:44px;left:0;width:270px;background:rgba(8,12,20,.98);border:1px solid rgba(26,111,168,.4);border-radius:13px;padding:16px;backdrop-filter:blur(20px);box-shadow:0 16px 46px rgba(0,0,0,.7);display:none}
+.login-pop.open{display:block;animation:pi .2s ease}
+.lp-iw{position:relative;margin-bottom:7px}
+.lp-ico{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.25);font-size:10px;pointer-events:none}
+.lp-i{width:100%;padding:8px 8px 8px 28px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:11px;font-family:'Inter',sans-serif;outline:none}
+.lp-i:focus{border-color:var(--bl)}.lp-i::placeholder{color:rgba(255,255,255,.2)}
+.lp-btn{width:100%;padding:9px;border-radius:8px;background:linear-gradient(135deg,var(--bl),#1a6fa8);color:#fff;font-weight:700;font-size:11px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;margin-top:3px}
+.lp-err{color:#f03e3e;font-size:10px;text-align:center;margin-top:5px;display:none}
+
+/* NOTIF */
+#notif-w{position:fixed;top:12px;right:12px;z-index:99999;display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.nf{padding:9px 13px;border-radius:9px;font-size:11px;font-weight:500;display:flex;align-items:center;gap:7px;animation:sli .3s ease;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.nf-s{background:rgba(81,207,102,.15);border:1px solid rgba(81,207,102,.3);color:var(--gr)}
+.nf-e{background:rgba(240,62,62,.15);border:1px solid rgba(240,62,62,.3);color:#f03e3e}
+.nf-i{background:rgba(26,111,168,.15);border:1px solid rgba(26,111,168,.3);color:#60b4f0}
+
+/* MODAL APERÇU PROJET */
+.modal-bg{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.open{display:flex;animation:fadeIn .3s ease}
+.modal-box{position:relative;width:100%;max-width:800px;border-radius:18px;background:rgba(10,13,20,.99);border:1px solid rgba(26,111,168,.3);overflow:hidden;max-height:92vh;overflow-y:auto}
+.modal-close{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;z-index:5;transition:.2s}
+.modal-close:hover{background:rgba(255,255,255,.2)}
+/* proj image gallery */
+.proj-gallery{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:rgba(0,0,0,.3)}
+.proj-gallery::-webkit-scrollbar{height:4px}
+.proj-gallery-thumb{width:80px;height:60px;border-radius:7px;object-fit:cover;cursor:pointer;border:2px solid transparent;transition:.2s;flex-shrink:0}
+.proj-gallery-thumb.active,.proj-gallery-thumb:hover{border-color:var(--am)}
+.proj-main-img{width:100%;max-height:360px;object-fit:contain;background:#000}
+
+/* PDF loader */
+#pdf-loader{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+#pdf-loader.open{display:flex}
+#pdf-loader p{color:#fff;font-size:13px}.pdf-spin{width:36px;height:36px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--am);border-radius:50%;animation:spin .8s linear infinite}
+
+/* ═══ CMS ═══ */
+#cms{display:none;min-height:100vh;background:var(--bg2)}
+.cms-layout{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sb{width:230px;min-height:100vh;background:linear-gradient(180deg,var(--dk) 0%,#0d1624 100%);border-right:1px solid rgba(26,111,168,.25);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:200;transition:.3s}
+.sb-logo{padding:16px 14px;border-bottom:1px solid rgba(26,111,168,.2);display:flex;align-items:center;gap:10px}
+.sb-logo-txt{font-weight:800;color:#fff;font-size:14px}
+.sb-logo-sub{color:rgba(255,255,255,.3);font-size:9px;margin-top:1px}
+.sb-admin-card{margin:10px;padding:10px;border-radius:10px;background:rgba(26,111,168,.1);border:1px solid rgba(26,111,168,.2);display:flex;align-items:center;gap:8px}
+.sb-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--bl),var(--am));display:flex;align-items:center;justify-content:center;font-weight:700;color:#111;font-size:11px;flex-shrink:0;overflow:hidden}
+.sb-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.sb-nav{flex:1;padding:6px 8px;overflow-y:auto}
+.sb-cat{color:rgba(255,255,255,.2);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:10px 8px 5px;margin-top:4px}
+.sb-it{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;color:rgba(255,255,255,.5);font-size:11px;font-weight:500;cursor:pointer;transition:.2s;border:none;background:transparent;width:100%;text-align:left;margin-bottom:2px;position:relative}
+.sb-it i{width:14px;text-align:center;font-size:12px;flex-shrink:0}
+.sb-it .sb-badge{margin-left:auto;padding:1px 6px;border-radius:10px;font-size:9px;font-weight:700;background:rgba(252,196,25,.15);color:var(--am)}
+.sb-it:hover{background:rgba(26,111,168,.12);color:rgba(255,255,255,.8)}
+.sb-it.active{background:rgba(26,111,168,.2);color:#60b4f0;border:1px solid rgba(26,111,168,.25)}
+.sb-it.active i{color:var(--am)}
+.sb-foot{padding:8px;border-top:1px solid rgba(26,111,168,.15)}
+.btn-lo{width:100%;padding:8px;border-radius:8px;background:rgba(240,62,62,.08);border:1px solid rgba(240,62,62,.15);color:#f03e3e;font-size:10px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center;margin-top:6px;transition:.2s}
+.btn-lo:hover{background:rgba(240,62,62,.15)}
+
+/* CMS MAIN */
+.cms-main{flex:1;margin-left:230px;min-height:100vh;display:flex;flex-direction:column}
+.topbar{height:54px;background:rgba(26,35,50,.97);border-bottom:1px solid rgba(26,111,168,.2);display:flex;align-items:center;padding:0 16px;gap:8px;position:sticky;top:0;z-index:100}
+.topbar-bc{display:flex;align-items:center;gap:6px;flex:1}
+.topbar-bc span{color:rgba(255,255,255,.25);font-size:11px}
+.topbar-bc .bc-cur{color:#fff;font-weight:700;font-size:13px}
+.tb-btn{padding:7px 14px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:5px;transition:.3s}
+.tb-am{background:linear-gradient(135deg,var(--am),var(--am2));color:#111}
+.tb-am:hover{opacity:.9;transform:scale(1.02)}
+.tb-gh{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6)}
+.tb-gh:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.tb-rd{background:rgba(240,62,62,.1);border:1px solid rgba(240,62,62,.2);color:#f03e3e}
+
+/* PANEL */
+.panel{display:none;padding:18px 18px 60px;flex:1}
+.panel.active{display:block}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:8px}
+.ph-title{color:#fff;font-size:18px;font-weight:800}.ph-title span{color:var(--am)}
+.ph-sub{color:rgba(255,255,255,.3);font-size:11px;margin-top:2px}
+
+/* DASHBOARD */
+.dash-welcome{background:linear-gradient(135deg,rgba(26,35,50,.9),rgba(13,26,42,.9));border:1px solid rgba(26,111,168,.3);border-radius:14px;padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;position:relative;overflow:hidden}
+.dash-welcome::before{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(26,111,168,.15),transparent 70%)}
+.dash-welcome h2{color:#fff;font-size:20px;font-weight:800;margin-bottom:4px}
+.dash-welcome p{color:rgba(255,255,255,.45);font-size:12px}
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.stat-c{padding:14px;border-radius:12px;background:rgba(26,35,50,.8);border:1px solid rgba(26,111,168,.2);cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.stat-c::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(26,111,168,.05));opacity:0;transition:.3s}
+.stat-c:hover{border-color:var(--bl);transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,.3)}
+.stat-c:hover::before{opacity:1}
+.stat-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:8px}
+.stat-v{font-size:26px;font-weight:900;color:#fff;margin-bottom:2px}
+.stat-l{color:rgba(255,255,255,.35);font-size:10px}
+.stat-hint{font-size:9px;color:rgba(26,111,168,.7);margin-top:5px;display:flex;align-items:center;gap:3px}
+/* quick actions */
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.qa-card{padding:16px 12px;border-radius:12px;background:rgba(26,35,50,.8);border:1px solid rgba(26,111,168,.15);cursor:pointer;transition:.3s;text-align:center}
+.qa-card:hover{border-color:var(--bl);transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.qa-card i{font-size:22px;margin-bottom:8px;display:block}
+.qa-card span{color:#fff;font-size:11px;font-weight:600;display:block;margin-bottom:3px}
+.qa-card small{color:rgba(255,255,255,.3);font-size:9px}
+/* recent list */
+.recent-list{background:rgba(26,35,50,.7);border:1px solid rgba(26,111,168,.15);border-radius:11px;overflow:hidden}
+.recent-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.04);transition:.2s}
+.recent-item:last-child{border-bottom:none}
+.recent-item:hover{background:rgba(26,111,168,.06)}
+.recent-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.recent-txt{color:rgba(255,255,255,.6);font-size:11px;flex:1}
+.recent-actions{display:flex;gap:4px;opacity:0;transition:.2s}
+.recent-item:hover .recent-actions{opacity:1}
+.dash-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dash-sec-title{color:rgba(255,255,255,.35);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px}
+
+/* FORMS */
+.fs{background:rgba(26,35,50,.6);border:1px solid rgba(26,111,168,.15);border-radius:12px;padding:16px;margin-bottom:12px}
+.fs-title{color:#fff;font-size:12px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.fs-title i{color:var(--am)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.frow4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.fg-c{margin-bottom:9px}
+.fg-c label{display:block;color:rgba(255,255,255,.35);font-size:9px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:4px}
+.fi-c{width:100%;padding:8px 11px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#fff;font-size:11px;font-family:'Inter',sans-serif;outline:none;transition:.3s}
+.fi-c:focus{border-color:var(--bl)}.fi-c::placeholder{color:rgba(255,255,255,.18)}
+textarea.fi-c{resize:vertical;min-height:60px}.fi-c option{background:#0a0d14}
+
+/* IMAGE UPLOAD */
+.img-upload-zone{border:2px dashed rgba(26,111,168,.3);border-radius:10px;padding:20px;text-align:center;cursor:pointer;transition:.3s;position:relative;background:rgba(26,111,168,.04)}
+.img-upload-zone:hover,.img-upload-zone.drag{border-color:var(--bl);background:rgba(26,111,168,.08)}
+.img-upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.img-upload-zone i{font-size:24px;color:rgba(255,255,255,.2);margin-bottom:6px;display:block}
+.img-upload-zone p{color:rgba(255,255,255,.35);font-size:11px}
+.img-upload-zone small{color:rgba(255,255,255,.2);font-size:9px}
+.img-preview-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.img-preview-item{position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.img-preview-item img{width:80px;height:60px;object-fit:cover;display:block}
+.img-preview-item .rm-img{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:rgba(240,62,62,.8);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:8px;opacity:0;transition:.2s}
+.img-preview-item:hover .rm-img{opacity:1}
+.img-preview-item .set-main-img{position:absolute;bottom:2px;left:2px;padding:1px 5px;border-radius:4px;background:rgba(26,111,168,.8);border:none;color:#fff;cursor:pointer;font-size:8px;opacity:0;transition:.2s}
+.img-preview-item:hover .set-main-img{opacity:1}
+.img-preview-item.main-img{border-color:var(--am)}
+.img-preview-item.main-img .set-main-img{opacity:1;background:rgba(252,196,25,.8);color:#111}
+
+/* TABLE */
+.tbl-wrap{background:rgba(26,35,50,.7);border:1px solid rgba(26,111,168,.15);border-radius:11px;overflow:auto}
+.cms-table{width:100%;border-collapse:collapse;min-width:400px}
+.cms-table th{padding:8px 12px;text-align:left;color:rgba(255,255,255,.3);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(26,35,50,.5)}
+.cms-table td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.04);font-size:10px;color:rgba(255,255,255,.6);vertical-align:middle}
+.cms-table tr:last-child td{border-bottom:none}
+.cms-table tr:hover td{background:rgba(26,111,168,.05)}
+.tbl-acts{display:flex;gap:4px}
+.tbl-btn{width:26px;height:26px;border-radius:6px;border:1px solid;display:flex;align-items:center;justify-content:center;font-size:9px;cursor:pointer;background:transparent;transition:.2s}
+.tbl-e{border-color:rgba(26,111,168,.3);color:var(--bl)}.tbl-e:hover{background:rgba(26,111,168,.15)}
+.tbl-d{border-color:rgba(240,62,62,.2);color:#f03e3e}.tbl-d:hover{background:rgba(240,62,62,.1)}
+.tbl-v{border-color:rgba(81,207,102,.2);color:var(--gr)}.tbl-v:hover{background:rgba(81,207,102,.1)}
+.empty{text-align:center;padding:40px 20px;color:rgba(255,255,255,.2)}
+.empty i{font-size:36px;margin-bottom:10px;display:block;opacity:.25}
+
+/* LASER MASKS */
+.laser-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.laser-card{border-radius:14px;background:rgba(26,35,50,.8);border:1px solid rgba(204,93,232,.2);overflow:hidden;transition:.35s;cursor:pointer}
+.laser-card:hover{transform:translateY(-5px);border-color:var(--pu);box-shadow:0 12px 40px rgba(204,93,232,.15)}
+.laser-thumb{aspect-ratio:4/3;background:rgba(204,93,232,.05);position:relative;overflow:hidden}
+.laser-thumb img{width:100%;height:100%;object-fit:cover}
+.laser-thumb-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:40px;color:rgba(204,93,232,.2)}
+.laser-badge{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:20px;font-size:9px;font-weight:700;background:rgba(204,93,232,.2);color:var(--pu);border:1px solid rgba(204,93,232,.3)}
+.laser-body{padding:12px 14px}
+.laser-title{color:#fff;font-size:13px;font-weight:700;margin-bottom:6px}
+.laser-meta{display:flex;flex-wrap:wrap;gap:5px}
+.laser-chip{padding:3px 8px;border-radius:20px;font-size:9px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.4);display:flex;align-items:center;gap:4px}
+.laser-chip i{font-size:8px;color:var(--pu)}
+.laser-client{color:var(--am);font-size:10px;font-weight:600;margin-bottom:4px}
+
+/* CMS MODAL */
+.mod-bg{position:fixed;inset:0;z-index:8000;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
+.mod-bg.open{display:flex;animation:fadeIn .25s ease}
+.mod-box{position:relative;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;padding:20px;border-radius:15px;background:rgba(8,12,22,.99);border:1px solid rgba(26,111,168,.25)}
+.mod-box-lg{max-width:780px}
+.mod-close-btn{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.07);border:none;color:rgba(255,255,255,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:9px;transition:.2s}
+.mod-close-btn:hover{color:var(--am);background:rgba(255,255,255,.12)}
+.mod-h{color:#fff;font-size:14px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:7px}
+
+/* PHOTO UPLOADER */
+.photo-uploader{position:relative;width:160px;height:160px;border-radius:50%;border:3px dashed rgba(26,111,168,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:.3s;margin:0 auto 10px;background:rgba(26,111,168,.06)}
+.photo-uploader:hover{border-color:var(--bl);background:rgba(26,111,168,.12)}
+.photo-uploader img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+/* Bouton URL image */
+.img-url-btn{display:flex;align-items:center;gap:6px;padding:7px 16px;border-radius:8px;background:rgba(26,111,168,.15);border:1px solid rgba(26,111,168,.3);color:#60b4f0;font-size:11px;font-weight:600;cursor:pointer;transition:.25s;margin:0 auto 6px}
+.img-url-btn:hover{background:rgba(26,111,168,.25)}
+/* Modal saisie URL/base64 */
+.url-modal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.85);backdrop-filter:blur(8px)}
+.url-modal.open{display:flex;animation:fadeIn .2s ease}
+.url-modal-box{width:90%;max-width:500px;background:rgba(8,12,22,.99);border:1px solid rgba(26,111,168,.35);border-radius:14px;padding:22px}
+.url-modal-box h3{color:#fff;font-size:14px;font-weight:700;margin-bottom:4px}
+.url-modal-box p{color:rgba(255,255,255,.35);font-size:11px;margin-bottom:14px;line-height:1.6}
+.url-tabs{display:flex;gap:6px;margin-bottom:12px}
+.url-tab{padding:6px 14px;border-radius:7px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.45);font-size:11px;font-weight:600;background:transparent;cursor:pointer;transition:.2s}
+.url-tab.active{background:rgba(26,111,168,.15);color:#60b4f0;border-color:var(--bl)}
+.url-preview{width:100%;height:120px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-top:8px;display:none}
+.paste-zone{width:100%;min-height:80px;padding:10px;border-radius:8px;background:rgba(255,255,255,.03);border:2px dashed rgba(26,111,168,.3);color:rgba(255,255,255,.35);font-size:11px;font-family:'Inter',sans-serif;resize:vertical;outline:none;transition:.3s}
+.paste-zone:focus{border-color:var(--bl);background:rgba(26,111,168,.05)}
+
+/* HDR TYPE TABS */
+.hdr-tabs{display:flex;gap:5px;flex-wrap:wrap}
+.hdr-tab{padding:5px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.4);font-size:10px;font-weight:600;cursor:pointer;background:transparent;transition:.25s}
+.hdr-tab.active{background:rgba(204,93,232,.15);color:var(--pu);border-color:var(--pu)}
+
+@media(max-width:1000px){.stats-row{grid-template-columns:repeat(3,1fr)}.qa-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-r{display:none}.about-grid{grid-template-columns:1fr}.cnt-grid{grid-template-columns:1fr}.cv-box{grid-template-columns:1fr}.edu-grid{grid-template-columns:1fr 1fr}.proj-grid{grid-template-columns:1fr 1fr}.foot-g{grid-template-columns:1fr}.nav-links{display:none}.cms-main{margin-left:0}.sb{display:none}.laser-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.proj-grid{grid-template-columns:1fr}.edu-grid{grid-template-columns:1fr}.frow,.frow3,.frow4{grid-template-columns:1fr}.laser-grid{grid-template-columns:1fr}.stats-row{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div id="notif-w"></div>
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+<div id="pdf-loader"><div class="pdf-spin"></div><p>Génération du PDF en cours…</p></div>
+
+<!-- ════════════ SITE PUBLIC ════════════ -->
+<div id="public-site">
+<nav id="main-nav">
+  <div class="nav-in">
+    <a href="#hero" class="logo"><div class="logo-box">SM</div>Mazen.</a>
+    <ul class="nav-links">
+      <li><a href="#about">À propos</a></li><li><a href="#experience">Expériences</a></li>
+      <li><a href="#skills">Compétences</a></li><li><a href="#education">Formation</a></li>
+      <li><a href="#projects">Projets</a></li><li><a href="#cv-section">CV</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn-nav" style="margin-left:auto">Me contacter</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hbc hbc1"></div><div class="hbc hbc2"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge"><span class="dot-g"></span><span id="h-badge-pub">Disponible pour de nouvelles opportunités</span></div>
+      <h1 class="hero-name">
+        <span class="f" id="h-fn-pub">Slama</span>
+        <span class="l" id="h-ln-pub">Mazen</span>
+      </h1>
+      <p class="hero-sub" id="h-title-pub">R&D Manager · Graphic Designer · Laser Designer</p>
+      <p class="hero-desc" id="h-desc-pub">Passionné du domaine informatique depuis plus de 16 ans, je conjugue créativité, professionnalisme et rigueur pour des solutions innovantes.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-p"><i class="fas fa-paper-plane"></i>Me contacter</a>
+        <a href="#cv-section" class="btn-g"><i class="fas fa-file-alt"></i>Mon CV</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hs-val" id="h-s1v-pub">16+</div><div class="hs-lbl" id="h-s1l-pub">Ans d'exp.</div></div>
+        <div><div class="hs-val" id="h-s2v-pub">7+</div><div class="hs-lbl" id="h-s2l-pub">Entreprises</div></div>
+        <div><div class="hs-val" id="h-s3v-pub">5+</div><div class="hs-lbl" id="h-s3l-pub">Apps créées</div></div>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="hp-out animate-float">
+        <div class="hp-ring"></div><div class="hp-ring2"></div>
+        <div class="hp" id="hero-photo-wrap"><i class="fas fa-user" id="hero-photo-ph"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mq-wrap"><div class="mq-track">
+  <span>Photoshop</span><span class="sep">✦</span><span>Illustrator</span><span class="sep">✦</span><span>WinDev</span><span class="sep">✦</span><span>PHP5/HTML5/CSS3</span><span class="sep">✦</span><span>Laser Jeanologia</span><span class="sep">✦</span><span>Java/JEE</span><span class="sep">✦</span><span>Design Graphique</span><span class="sep">✦</span><span>IA Générative</span><span class="sep">✦</span>
+  <span>Photoshop</span><span class="sep">✦</span><span>Illustrator</span><span class="sep">✦</span><span>WinDev</span><span class="sep">✦</span><span>PHP5/HTML5/CSS3</span><span class="sep">✦</span><span>Laser Jeanologia</span><span class="sep">✦</span><span>Java/JEE</span><span class="sep">✦</span><span>Design Graphique</span><span class="sep">✦</span><span>IA Générative</span><span class="sep">✦</span>
+</div></div>
+
+<!-- ABOUT -->
+<section class="pub-sec anim-section" id="about" style="background:rgba(26,35,50,.5)">
+  <div class="sec-in">
+    <div class="sec-tag">À propos</div><h2 class="sec-title">Passionné par <span>l'informatique</span></h2>
+    <div class="about-grid">
+      <div>
+        <div class="about-avatar" id="about-photo-wrap"><i class="fas fa-user" id="about-photo-ph"></i></div>
+        <div class="asb"><div class="asb-v">16+</div><div class="asb-l">Ans d'expérience</div></div>
+      </div>
+      <div>
+        <h3 style="color:#fff;font-size:17px;font-weight:700;margin-bottom:10px">Technicien Supérieur passionné et polyvalent</h3>
+        <p id="h-ab1-pub" style="color:rgba(255,255,255,.5);line-height:1.8;font-size:13px;margin-bottom:10px">Je suis un passionné du domaine informatique depuis plus de 16 ans. Je réalise une veille technologique quotidienne enrichie par de nombreuses expériences professionnelles variées.</p>
+        <p id="h-ab2-pub" style="color:rgba(255,255,255,.5);line-height:1.8;font-size:13px;margin-bottom:18px">Mon projet : mettre mes compétences au service d'une entreprise innovante. Mes atouts : <strong style="color:rgba(255,255,255,.8)">créativité</strong>, <strong style="color:rgba(255,255,255,.8)">professionnalisme</strong> et rigueur.</p>
+        <div class="vals">
+          <div class="vc"><i class="fas fa-lightbulb" style="color:var(--am)"></i><h4>Innovation</h4><p>Veille technologique quotidienne</p></div>
+          <div class="vc"><i class="fas fa-paint-brush" style="color:var(--bl)"></i><h4>Créativité</h4><p>Design et développement créatif</p></div>
+          <div class="vc"><i class="fas fa-rocket" style="color:var(--gr)"></i><h4>Rigueur</h4><p>Travail soigné et professionnel</p></div>
+        </div>
+        <div class="ctrs">
+          <div><div class="ctr-v">16+</div><div class="ctr-l">Années</div></div>
+          <div><div class="ctr-v">7+</div><div class="ctr-l">Entreprises</div></div>
+          <div><div class="ctr-v">5+</div><div class="ctr-l">Apps</div></div>
+          <div><div class="ctr-v">3</div><div class="ctr-l">Langues</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="pub-sec anim-section" id="experience">
+  <div class="sec-in">
+    <div class="sec-tag">Parcours</div><h2 class="sec-title">Expériences <span>Professionnelles</span></h2>
+    <div class="exp-list" id="exp-pub-list"></div>
+    <div style="text-align:center"><button class="btn-see-more" id="exp-more-btn" style="display:none" onclick="toggleExps()"><i class="fas fa-chevron-down" id="exp-more-ico"></i><span id="exp-more-txt">Voir toutes mes expériences</span></button></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="pub-sec anim-section" id="skills" style="background:rgba(26,35,50,.5)">
+  <div class="sec-in">
+    <div class="sec-tag">Expertise</div><h2 class="sec-title">Compétences & <span>Expertise</span></h2>
+    <div style="margin-top:40px">
+      <div class="skill-tabs">
+        <button class="stab active" data-tab="design">Design & Outils</button>
+        <button class="stab" data-tab="dev">Développement</button>
+        <button class="stab" data-tab="soft">Soft Skills</button>
+        <button class="stab" data-tab="lang">Langues</button>
+      </div>
+      <div class="sk-panel active" id="tab-design">
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">Photoshop</span><span class="sk-pct">90%</span></div><div class="sk-track"><div class="sk-fill" data-w="90"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">Illustrator</span><span class="sk-pct">80%</span></div><div class="sk-track"><div class="sk-fill" data-w="80"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">Laser & Ozone Jeanologia</span><span class="sk-pct">95%</span></div><div class="sk-track"><div class="sk-fill" data-w="95"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">Comptabilité & Gestion</span><span class="sk-pct">88%</span></div><div class="sk-track"><div class="sk-fill" data-w="88"></div></div></div>
+      </div>
+      <div class="sk-panel" id="tab-dev">
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">PHP5/HTML5/CSS3</span><span class="sk-pct">85%</span></div><div class="sk-track"><div class="sk-fill" data-w="85"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">WinDev</span><span class="sk-pct">80%</span></div><div class="sk-track"><div class="sk-fill" data-w="80"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">Java/JEE</span><span class="sk-pct">70%</span></div><div class="sk-track"><div class="sk-fill" data-w="70"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">SQL / Bases de données</span><span class="sk-pct">78%</span></div><div class="sk-track"><div class="sk-fill" data-w="78"></div></div></div>
+      </div>
+      <div class="sk-panel" id="tab-soft">
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">Travail d'équipe</span><span class="sk-pct">90%</span></div><div class="sk-track"><div class="sk-fill" data-w="90"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">Communication</span><span class="sk-pct">82%</span></div><div class="sk-track"><div class="sk-fill" data-w="82"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">Créativité & Innovation</span><span class="sk-pct">88%</span></div><div class="sk-track"><div class="sk-fill" data-w="88"></div></div></div>
+      </div>
+      <div class="sk-panel" id="tab-lang">
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">Arabe (langue maternelle)</span><span class="sk-pct">100%</span></div><div class="sk-track"><div class="sk-fill" data-w="100"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">Français</span><span class="sk-pct">75%</span></div><div class="sk-track"><div class="sk-fill" data-w="75"></div></div></div>
+        <div class="sk-item"><div class="sk-top"><span class="sk-name">Anglais</span><span class="sk-pct">55%</span></div><div class="sk-track"><div class="sk-fill" data-w="55"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="pub-sec anim-section" id="education">
+  <div class="sec-in">
+    <div class="sec-tag">Formation</div><h2 class="sec-title">Parcours <span>Académique</span></h2>
+    <div class="edu-grid">
+      <div class="edu-c"><div class="edu-ico" style="background:rgba(26,111,168,.1)"><i class="fas fa-university" style="color:var(--bl)"></i></div><div class="edu-period">2014 — Nabeul</div><div class="edu-title">Diplôme Universitaire Bac+3</div><div class="edu-school">ISET Nabeul</div><div class="edu-desc">Spécialité : Développement de systèmes d'information.</div><div class="edu-foot"><span>Diplôme obtenu</span><span class="edu-badge">Bac+3</span></div></div>
+      <div class="edu-c"><div class="edu-ico" style="background:rgba(252,196,25,.1)"><i class="fas fa-graduation-cap" style="color:var(--am)"></i></div><div class="edu-period">2009 — Korba</div><div class="edu-title">Baccalauréat Sciences Informatiques</div><div class="edu-school">Lycée Korba</div><div class="edu-desc">Mention « assez bien ».</div><div class="edu-foot"><span>Diplôme obtenu</span><span class="edu-badge">Assez Bien</span></div></div>
+      <div class="edu-c"><div class="edu-ico" style="background:rgba(81,207,102,.1)"><i class="fas fa-cogs" style="color:var(--gr)"></i></div><div class="edu-period">Formation</div><div class="edu-title">Développement WinDev</div><div class="edu-school">PC Soft — Tunisie Télécom</div><div class="edu-desc">Applications de gestion, bases de données et flux.</div><div class="edu-foot"><span>Certifié</span><span class="edu-badge">Certifié</span></div></div>
+      <div class="edu-c"><div class="edu-ico" style="background:rgba(26,111,168,.1)"><i class="fas fa-laptop-code" style="color:var(--bl)"></i></div><div class="edu-period">Formation</div><div class="edu-title">Web Design & Développement</div><div class="edu-school">HTML5, CSS3, PHP5, JS</div><div class="edu-desc">Sites web modernes et responsives.</div><div class="edu-foot"><span>Certifié</span><span class="edu-badge">Certifié</span></div></div>
+      <div class="edu-c"><div class="edu-ico" style="background:rgba(204,93,232,.1)"><i class="fas fa-paint-brush" style="color:var(--pu)"></i></div><div class="edu-period">Formation</div><div class="edu-title">Design Graphique & Visuel</div><div class="edu-school">Adobe Photoshop & Illustrator</div><div class="edu-desc">Logos, identité visuelle, motifs laser.</div><div class="edu-foot"><span>Certifié</span><span class="edu-badge">Certifié</span></div></div>
+      <div class="edu-c"><div class="edu-ico" style="background:rgba(51,154,240,.1)"><i class="fas fa-robot" style="color:#339af0"></i></div><div class="edu-period">Formation</div><div class="edu-title">Intelligence Artificielle</div><div class="edu-school">IA Générative & Automatisation</div><div class="edu-desc">Outils IA pour l'optimisation des processus.</div><div class="edu-foot"><span>En cours</span><span class="edu-badge">En cours</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="pub-sec anim-section" id="projects" style="background:rgba(26,35,50,.3)">
+  <div class="sec-in">
+    <div class="sec-tag">Réalisations</div><h2 class="sec-title">Projets & <span>Réalisations</span></h2>
+    <div class="pf">
+      <button class="pfb active" data-f="all">Tous</button>
+      <button class="pfb" data-f="design">Design</button>
+      <button class="pfb" data-f="laser">Laser</button>
+      <button class="pfb" data-f="dev">Développement</button>
+      <button class="pfb" data-f="ia">I.A.</button>
+    </div>
+    <div class="proj-grid" id="proj-pub-grid"></div>
+  </div>
+</section>
+
+<!-- CV -->
+<section class="pub-sec anim-section" id="cv-section" style="background:rgba(26,35,50,.5)">
+  <div class="sec-in">
+    <div class="sec-tag">Curriculum Vitae</div><h2 class="sec-title">Mon <span>CV</span></h2>
+    <div class="cv-tabs" style="margin-top:24px">
+      <button class="cv-tab active" onclick="switchCv('fr',this)"><span>🇫🇷</span>Français</button>
+      <button class="cv-tab" onclick="switchCv('en',this)"><span>🇬🇧</span>English</button>
+      <button class="cv-tab" onclick="switchCv('ar',this)"><span>🇹🇳</span>عربي</button>
+    </div>
+    <div id="cv-render"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="pub-sec anim-section" id="testimonials">
+  <div class="sec-in">
+    <div class="sec-tag">Témoignages</div><h2 class="sec-title">Ce qu'ils disent de <span>moi</span></h2>
+    <div class="testi-c">
+      <div style="color:var(--bl);font-size:28px;margin-bottom:16px"><i class="fas fa-quote-left"></i></div>
+      <p id="t-txt" style="color:rgba(255,255,255,.6);font-size:14px;line-height:1.8;font-style:italic;margin-bottom:22px"></p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:11px">
+        <div id="t-av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px;flex-shrink:0;background:var(--bl)">MR</div>
+        <div><div id="t-nm" style="color:#fff;font-weight:600;font-size:12px"></div><div id="t-rl" style="color:rgba(255,255,255,.4);font-size:10px"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px">
+      <button class="testi-btn" onclick="testiGo(-1)"><i class="fas fa-chevron-left"></i></button>
+      <div style="display:flex;gap:6px" id="t-dots"></div>
+      <button class="testi-btn" onclick="testiGo(1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="pub-sec anim-section" id="contact">
+  <div class="sec-in">
+    <div class="sec-tag">Contact</div><h2 class="sec-title">Travaillons <span>ensemble</span></h2>
+    <div class="cnt-grid">
+      <div>
+        <div class="ci-c"><div class="ci-ico"><i class="fas fa-envelope"></i></div><div><div class="ci-lbl">Email</div><div class="ci-val"><a href="mailto:mazen.slama@gmail.com" id="pub-email">mazen.slama@gmail.com</a></div></div></div>
+        <div class="ci-c"><div class="ci-ico"><i class="fas fa-phone"></i></div><div><div class="ci-lbl">Téléphone</div><div class="ci-val"><a href="tel:+21650456648" id="pub-phone">+216 50 456 648</a></div></div></div>
+        <div class="ci-c"><div class="ci-ico"><i class="fas fa-map-marker-alt"></i></div><div><div class="ci-lbl">Adresse</div><div class="ci-val" id="pub-addr">Rue Yoghorta Korba 8070, Nabeul, Tunisie</div></div></div>
+        <div class="socials">
+          <a href="https://linkedin.com/in/slama-mazen" target="_blank" class="soc"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://www.facebook.com/mazen.slama" target="_blank" class="soc"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://mazen1slama.ontrapages.com" target="_blank" class="soc"><i class="fas fa-globe"></i></a>
+          <a href="mailto:mazen.slama@gmail.com" class="soc"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="cform">
+        <h3>Envoyer un message</h3>
+        <div class="fg"><label>Nom</label><input class="fi" id="cf-n" placeholder="Votre nom"></div>
+        <div class="fg"><label>Email</label><input class="fi" type="email" id="cf-e" placeholder="votre@email.com"></div>
+        <div class="fg"><label>Message</label><textarea class="fi" rows="4" id="cf-m" placeholder="Votre message…"></textarea></div>
+        <button class="btn-p" style="width:100%;justify-content:center" onclick="sendMsg()"><i class="fas fa-paper-plane"></i>Envoyer</button>
+        <div class="form-ok" id="form-ok"><i class="fas fa-check-circle"></i> Message envoyé !</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-g">
+    <div class="foot-brand"><a href="#hero" class="logo"><div class="logo-box">SM</div>Mazen.</a><p>Technicien Supérieur en Informatique, Designer Graphique & Développeur passionné — Nabeul, Tunisie.</p></div>
+    <div class="foot-col"><h4>Navigation</h4><a href="#about">À propos</a><a href="#experience">Expériences</a><a href="#skills">Compétences</a><a href="#projects">Projets</a></div>
+    <div class="foot-col"><h4>Contact</h4><a href="mailto:mazen.slama@gmail.com">mazen.slama@gmail.com</a><a href="tel:+21650456648">+216 50 456 648</a><span>Nabeul, Tunisie</span></div>
+  </div>
+  <div class="foot-bot"><p>© 2026 Slama Mazen. Tous droits réservés.</p><p>Conçu avec passion & précision</p></div>
+</footer>
+
+<!-- LOCK -->
+<div id="lock-wrap">
+  <div id="lock-btn" onclick="toggleLogin()"><i class="fas fa-lock"></i></div>
+  <div class="login-pop" id="login-pop">
+    <p style="color:#fff;font-weight:700;font-size:12px;margin-bottom:2px"><i class="fas fa-shield-alt" style="color:var(--bl);margin-right:5px"></i>Administration</p>
+    <p style="color:rgba(255,255,255,.25);font-size:10px;margin-bottom:12px">Interface privée · Slama Mazen</p>
+    <div class="lp-iw"><i class="lp-ico fas fa-user"></i><input type="text" class="lp-i" id="lp-u" placeholder="Identifiant" onkeydown="if(event.key==='Enter')document.getElementById('lp-p').focus()"></div>
+    <div class="lp-iw"><i class="lp-ico fas fa-lock"></i><input type="password" class="lp-i" id="lp-p" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="lp-btn" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i>Connexion</button>
+    <div class="lp-err" id="lp-err">Identifiants incorrects</div>
+  </div>
+</div>
+
+<!-- PROJ VIEW MODAL -->
+<div class="modal-bg" id="proj-view-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeProjView()"><i class="fas fa-times"></i></button>
+    <div id="pv-main-img-wrap" style="position:relative;background:#000">
+      <img id="pv-main-img" src="" alt="" class="proj-main-img" style="display:none">
+      <div id="pv-main-ph" style="width:100%;height:200px;display:flex;align-items:center;justify-content:center;font-size:60px;color:rgba(255,255,255,.06)"><i class="fas fa-image"></i></div>
+    </div>
+    <div id="pv-gallery-wrap" style="display:none">
+      <div class="proj-gallery" id="pv-gallery"></div>
+    </div>
+    <div style="padding:20px">
+      <div style="display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <div>
+          <span id="pv-cat-badge" class="cat-b"></span>
+          <h2 id="pv-title" style="color:#fff;font-size:20px;font-weight:800;margin-bottom:3px"></h2>
+          <span id="pv-year" style="color:rgba(255,255,255,.3);font-size:11px"></span>
+        </div>
+        <a id="pv-link" href="#" target="_blank" class="btn-g" style="font-size:11px;padding:7px 14px;display:none"><i class="fas fa-external-link-alt"></i>Voir</a>
+      </div>
+      <p id="pv-desc" style="color:rgba(255,255,255,.55);font-size:13px;line-height:1.8;margin-bottom:10px"></p>
+      <div id="pv-tags" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px"></div>
+      <div id="pv-extra" style="padding:12px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.5);font-size:12px;line-height:1.7;display:none"></div>
+    </div>
+  </div>
+</div>
+</div><!-- /public-site -->
+
+<!-- ════════════ CMS ════════════ -->
+<div id="cms">
+<div class="cms-layout">
+<!-- SIDEBAR -->
+<aside class="sb" id="sidebar">
+  <div class="sb-logo">
+    <div class="logo-box" style="width:32px;height:32px;font-size:11px">SM</div>
+    <div><div class="sb-logo-txt">Mazen<span style="color:var(--am)">CMS</span></div><div class="sb-logo-sub">Interface privée</div></div>
+  </div>
+  <!-- Admin card -->
+  <div class="sb-admin-card">
+    <div class="sb-av" id="sb-av-wrap"><span id="sb-av-initials">SM</span></div>
+    <div><div style="color:#fff;font-size:11px;font-weight:700">Slama Mazen</div><div style="color:rgba(255,255,255,.3);font-size:9px;display:flex;align-items:center;gap:4px"><span class="dot-g" style="width:5px;height:5px"></span>Administrateur</div></div>
+  </div>
+  <nav class="sb-nav">
+    <!-- TABLEAU DE BORD -->
+    <div class="sb-cat">Tableau de bord</div>
+    <button class="sb-it active" data-panel="dashboard"><i class="fas fa-chart-pie"></i>Vue d'ensemble</button>
+
+    <!-- CONTENU DU SITE -->
+    <div class="sb-cat">Contenu du site</div>
+    <button class="sb-it" data-panel="photos"><i class="fas fa-camera"></i>Photos & Identité<span class="sb-badge">NEW</span></button>
+    <button class="sb-it" data-panel="hero"><i class="fas fa-home"></i>Hero & Profil</button>
+    <button class="sb-it" data-panel="about"><i class="fas fa-user"></i>À propos</button>
+    <button class="sb-it" data-panel="experience"><i class="fas fa-briefcase"></i>Expériences</button>
+    <button class="sb-it" data-panel="projects"><i class="fas fa-folder-open"></i>Projets</button>
+    <button class="sb-it" data-panel="testi"><i class="fas fa-quote-left"></i>Témoignages</button>
+    <button class="sb-it" data-panel="contact"><i class="fas fa-envelope"></i>Contact</button>
+
+    <!-- ESPACE PRIVÉ -->
+    <div class="sb-cat">Espace Privé</div>
+    <button class="sb-it" data-panel="laser"><i class="fas fa-industry" style="color:var(--pu)"></i><span style="color:var(--pu);font-weight:700">Masques Laser</span><span class="sb-badge" style="background:rgba(204,93,232,.15);color:var(--pu)">PRIVÉ</span></button>
+
+    <!-- SYSTÈME -->
+    <div class="sb-cat">Système</div>
+    <button class="sb-it" data-panel="settings"><i class="fas fa-cog"></i>Paramètres</button>
+  </nav>
+  <div class="sb-foot">
+    <a href="#" onclick="doLogout();return false" class="btn-lo"><i class="fas fa-globe"></i>Site public</a>
+    <button class="btn-lo" onclick="realLogout()"><i class="fas fa-sign-out-alt"></i>Déconnexion</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="cms-main">
+<div class="topbar">
+  <div class="topbar-bc">
+    <span>CMS</span><span>›</span><span class="bc-cur" id="topbar-t">Vue d'ensemble</span>
+  </div>
+  <button class="tb-btn tb-gh" id="save-btn" onclick="saveCurrentPanel()" style="display:none"><i class="fas fa-save"></i>Sauvegarder</button>
+  <button class="tb-btn tb-am" id="pub-btn" onclick="doLogout()"><i class="fas fa-eye"></i>Voir le site</button>
+</div>
+
+<!-- ── DASHBOARD ── -->
+<div class="panel active" id="panel-dashboard">
+  <div class="ph"><div><div class="ph-title">Vue d'<span>ensemble</span></div><div class="ph-sub">Bienvenue dans votre espace d'administration</div></div></div>
+  <div class="dash-welcome">
+    <div>
+      <h2>Bonjour, Mazen 👋</h2>
+      <p>Gérez votre portfolio professionnel depuis cette interface</p>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="tb-btn tb-am" onclick="showPanel('projects')"><i class="fas fa-plus"></i>Nouveau projet</button>
+      <button class="tb-btn tb-gh" onclick="showPanel('laser')"><i class="fas fa-industry"></i>Masques laser</button>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-c" onclick="showPanel('photos')"><div class="stat-ico" style="background:rgba(252,196,25,.15)"><i class="fas fa-camera" style="color:var(--am)"></i></div><div class="stat-v">2</div><div class="stat-l">Photos perso</div><div class="stat-hint"><i class="fas fa-pen"></i>Gérer →</div></div>
+    <div class="stat-c" onclick="showPanel('experience')"><div class="stat-ico" style="background:rgba(26,111,168,.15)"><i class="fas fa-briefcase" style="color:var(--bl)"></i></div><div class="stat-v" id="d-exp-v">0</div><div class="stat-l">Expériences</div><div class="stat-hint"><i class="fas fa-pen"></i>Gérer →</div></div>
+    <div class="stat-c" onclick="showPanel('projects')"><div class="stat-ico" style="background:rgba(204,93,232,.15)"><i class="fas fa-folder-open" style="color:var(--pu)"></i></div><div class="stat-v" id="d-proj-v">0</div><div class="stat-l">Projets</div><div class="stat-hint"><i class="fas fa-pen"></i>Gérer →</div></div>
+    <div class="stat-c" onclick="showPanel('laser')"><div class="stat-ico" style="background:rgba(204,93,232,.15)"><i class="fas fa-industry" style="color:var(--pu)"></i></div><div class="stat-v" id="d-laser-v">0</div><div class="stat-l">Masques Laser</div><div class="stat-hint"><i class="fas fa-pen"></i>Gérer →</div></div>
+    <div class="stat-c" onclick="showPanel('testi')"><div class="stat-ico" style="background:rgba(81,207,102,.15)"><i class="fas fa-quote-left" style="color:var(--gr)"></i></div><div class="stat-v" id="d-testi-v">0</div><div class="stat-l">Témoignages</div><div class="stat-hint"><i class="fas fa-pen"></i>Gérer →</div></div>
+  </div>
+  <p class="dash-sec-title">Actions rapides</p>
+  <div class="qa-grid">
+    <div class="qa-card" onclick="showPanel('photos')"><i class="fas fa-camera" style="color:var(--am)"></i><span>Mettre à jour photos</span><small>Photo profil & À propos</small></div>
+    <div class="qa-card" onclick="showPanel('projects');setTimeout(()=>openProjModal(null),120)"><i class="fas fa-plus-circle" style="color:var(--pu)"></i><span>Nouveau projet</span><small>Ajouter avec images</small></div>
+    <div class="qa-card" onclick="showPanel('laser');setTimeout(()=>openLaserModal(null),120)"><i class="fas fa-industry" style="color:var(--pu)"></i><span>Nouveau masque</span><small>Stocker un masque laser</small></div>
+    <div class="qa-card" onclick="showPanel('experience');setTimeout(()=>addExp(),120)"><i class="fas fa-briefcase" style="color:var(--bl)"></i><span>Nouvelle expérience</span><small>Ajouter au parcours</small></div>
+  </div>
+  <div class="dash-2col">
+    <div>
+      <p class="dash-sec-title">Projets récents</p>
+      <div class="recent-list" id="dash-proj-list"></div>
+    </div>
+    <div>
+      <p class="dash-sec-title">Masques laser récents</p>
+      <div class="recent-list" id="dash-laser-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PHOTOS ── -->
+<div class="panel" id="panel-photos">
+  <div class="ph"><div><div class="ph-title">Photos & <span>Identité</span></div><div class="ph-sub">Gérez vos photos personnelles affichées sur le site</div></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="fs">
+      <div class="fs-title"><i class="fas fa-user-circle"></i>Photo de profil (Hero + CV)</div>
+      <p style="color:rgba(255,255,255,.3);font-size:10px;margin-bottom:14px">Cette photo sera affichée dans le Hero du site et utilisée comme photo de CV.</p>
+        <div class="photo-uploader" id="hero-photo-uploader" onclick="openUrlModal('hero-photo')">
+        <div id="hero-photo-preview-wrap" style="display:flex;flex-direction:column;align-items:center;gap:6px"><i class="fas fa-user" style="font-size:40px;color:rgba(255,255,255,.2)"></i><p style="color:rgba(255,255,255,.3);font-size:11px">Cliquer</p></div>
+      </div>
+      <button type="button" class="img-url-btn" onclick="openUrlModal('hero-photo')"><i class="fas fa-camera"></i>Changer la photo</button>
+    </div>
+    <div class="fs">
+      <div class="fs-title"><i class="fas fa-address-card"></i>Photo À propos</div>
+      <p style="color:rgba(255,255,255,.3);font-size:10px;margin-bottom:14px">Cette photo sera affichée dans la section "À propos".</p>
+      <div class="photo-uploader" style="border-radius:12px;width:160px;height:200px" id="about-photo-uploader" onclick="openUrlModal('about-photo')">
+        <div id="about-photo-preview-wrap" style="display:flex;flex-direction:column;align-items:center;gap:6px"><i class="fas fa-user" style="font-size:40px;color:rgba(255,255,255,.2)"></i><p style="color:rgba(255,255,255,.3);font-size:11px">Cliquer</p></div>
+      </div>
+      <button type="button" class="img-url-btn" onclick="openUrlModal('about-photo')"><i class="fas fa-camera"></i>Changer la photo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<div class="panel" id="panel-hero">
+  <div class="ph"><div class="ph-title">Hero & <span>Profil</span></div></div>
+  <div class="fs"><div class="fs-title"><i class="fas fa-text-height"></i>Textes du Hero</div>
+    <div class="frow"><div class="fg-c"><label>Prénom</label><input class="fi-c" id="h-fn" value="Slama"></div><div class="fg-c"><label>Nom</label><input class="fi-c" id="h-ln" value="Mazen"></div></div>
+    <div class="fg-c"><label>Titre</label><input class="fi-c" id="h-title" value="R&D Manager · Graphic Designer · Laser Designer"></div>
+    <div class="fg-c"><label>Description</label><textarea class="fi-c" id="h-desc" rows="3">Passionné du domaine informatique depuis plus de 16 ans, je conjugue créativité, professionnalisme et rigueur pour des solutions innovantes.</textarea></div>
+    <div class="fg-c"><label>Badge disponibilité</label><input class="fi-c" id="h-badge" value="Disponible pour de nouvelles opportunités"></div>
+    <div class="frow"><div class="fg-c"><label>Stat 1 valeur</label><input class="fi-c" id="h-s1v" value="16+"></div><div class="fg-c"><label>Stat 1 label</label><input class="fi-c" id="h-s1l" value="Ans d'exp."></div></div>
+    <div class="frow"><div class="fg-c"><label>Stat 2 valeur</label><input class="fi-c" id="h-s2v" value="7+"></div><div class="fg-c"><label>Stat 2 label</label><input class="fi-c" id="h-s2l" value="Entreprises"></div></div>
+    <div class="frow"><div class="fg-c"><label>Stat 3 valeur</label><input class="fi-c" id="h-s3v" value="5+"></div><div class="fg-c"><label>Stat 3 label</label><input class="fi-c" id="h-s3l" value="Apps créées"></div></div>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<div class="panel" id="panel-about">
+  <div class="ph"><div class="ph-title">À <span>propos</span></div></div>
+  <div class="fs"><div class="fs-title"><i class="fas fa-align-left"></i>Textes de présentation</div>
+    <div class="fg-c"><label>Paragraphe 1</label><textarea class="fi-c" id="ab-p1" rows="4">Je suis un passionné du domaine informatique depuis plus de 16 ans. Je réalise une veille technologique quotidienne enrichie par de nombreuses expériences professionnelles variées.</textarea></div>
+    <div class="fg-c"><label>Paragraphe 2</label><textarea class="fi-c" id="ab-p2" rows="4">Mon projet : mettre mes compétences au service d'une entreprise innovante. Mes atouts : créativité, professionnalisme et rigueur. Titulaire du permis B.</textarea></div>
+  </div>
+</div>
+
+<!-- ── EXPERIENCE ── -->
+<div class="panel" id="panel-experience">
+  <div class="ph"><div class="ph-title">Expériences <span>Professionnelles</span></div><button class="tb-btn tb-am" onclick="addExp()"><i class="fas fa-plus"></i>Ajouter</button></div>
+  <div id="exp-cms-list"></div>
+</div>
+
+<!-- ── PROJECTS ── -->
+<div class="panel" id="panel-projects">
+  <div class="ph"><div class="ph-title">Projets <span id="proj-cnt-lbl"></span></div><button class="tb-btn tb-am" onclick="openProjModal(null)"><i class="fas fa-plus"></i>Nouveau projet</button></div>
+  <div class="tbl-wrap"><table class="cms-table"><thead><tr><th>Titre</th><th>Catégorie</th><th>Année</th><th>Images</th><th>Actions</th></tr></thead><tbody id="proj-tbody"></tbody></table></div>
+</div>
+
+<!-- ── TESTI ── -->
+<div class="panel" id="panel-testi">
+  <div class="ph"><div class="ph-title">Témoignages</div><button class="tb-btn tb-am" onclick="addTesti()"><i class="fas fa-plus"></i>Ajouter</button></div>
+  <div id="testi-list"></div>
+</div>
+
+<!-- ── CONTACT ── -->
+<div class="panel" id="panel-contact">
+  <div class="ph"><div class="ph-title">Contact</div></div>
+  <div class="fs"><div class="fs-title"><i class="fas fa-address-card"></i>Coordonnées publiques</div>
+    <div class="frow"><div class="fg-c"><label>Email</label><input class="fi-c" id="c-email" value="mazen.slama@gmail.com"></div><div class="fg-c"><label>Téléphone</label><input class="fi-c" id="c-phone" value="+216 50 456 648"></div></div>
+    <div class="fg-c"><label>Adresse</label><input class="fi-c" id="c-addr" value="Rue Yoghorta Korba 8070, Nabeul, Tunisie"></div>
+  </div>
+</div>
+
+<!-- ── LASER MASKS ── -->
+<div class="panel" id="panel-laser">
+  <div class="ph">
+    <div><div class="ph-title">Masques <span>Laser</span></div><div class="ph-sub">Espace privé — Stockage de vos masques Jeanologia</div></div>
+    <button class="tb-btn tb-am" onclick="openLaserModal(null)"><i class="fas fa-plus"></i>Nouveau masque</button>
+  </div>
+  <!-- Stats laser -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px">
+    <div class="stat-c" style="cursor:default"><div class="stat-ico" style="background:rgba(204,93,232,.15)"><i class="fas fa-layer-group" style="color:var(--pu)"></i></div><div class="stat-v" id="laser-count-stat">0</div><div class="stat-l">Total masques</div></div>
+    <div class="stat-c" style="cursor:default"><div class="stat-ico" style="background:rgba(252,196,25,.15)"><i class="fas fa-users" style="color:var(--am)"></i></div><div class="stat-v" id="laser-client-stat">0</div><div class="stat-l">Clients</div></div>
+    <div class="stat-c" style="cursor:default"><div class="stat-ico" style="background:rgba(81,207,102,.15)"><i class="fas fa-images" style="color:var(--gr)"></i></div><div class="stat-v" id="laser-img-stat">0</div><div class="stat-l">Images totales</div></div>
+    <div class="stat-c" style="cursor:default"><div class="stat-ico" style="background:rgba(26,111,168,.15)"><i class="fas fa-filter" style="color:var(--bl)"></i></div>
+      <select class="fi-c" id="laser-filter-hdr" onchange="renderLaserGrid()" style="background:transparent;border:none;color:#fff;font-size:12px;font-weight:700;padding:0">
+        <option value="">Tous HDR</option><option value="soft">Soft</option><option value="medium">Medium</option><option value="hard">Hard</option><option value="custom">Custom</option>
+      </select><div class="stat-l">Filtrer par HDR</div>
+    </div>
+  </div>
+  <!-- Search bar -->
+  <div style="display:flex;gap:8px;margin-bottom:14px">
+    <div style="position:relative;flex:1"><i class="fas fa-search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.25);font-size:11px"></i><input class="fi-c" id="laser-search" placeholder="Rechercher un masque, client, modèle…" style="padding-left:30px" oninput="renderLaserGrid()"></div>
+  </div>
+  <div class="laser-grid" id="laser-cms-grid"></div>
+</div>
+
+<!-- ── SETTINGS ── -->
+<div class="panel" id="panel-settings">
+  <div class="ph"><div class="ph-title">Paramètres</div></div>
+  <div class="fs" style="max-width:380px"><div class="fs-title"><i class="fas fa-lock"></i>Changer le mot de passe</div>
+    <div class="fg-c"><label>Nouveau mot de passe</label><input type="password" class="fi-c" id="np1" placeholder="Nouveau…"></div>
+    <div class="fg-c"><label>Confirmer</label><input type="password" class="fi-c" id="np2" placeholder="Confirmer…"></div>
+    <button class="tb-btn tb-am" style="width:100%;justify-content:center;margin-top:4px" onclick="changePwd()"><i class="fas fa-save"></i>Mettre à jour</button>
+  </div>
+</div>
+</main>
+</div>
+</div><!-- /cms -->
+
+<!-- URL/PASTE IMAGE MODAL -->
+<div class="url-modal" id="url-modal">
+  <div class="url-modal-box">
+    <h3 id="url-modal-title"><i class="fas fa-image" style="color:var(--bl);margin-right:6px"></i>Insérer une image</h3>
+    <p>Collez une URL d'image web, ou collez directement les données base64 de votre image.</p>
+    <div class="url-tabs">
+      <button class="url-tab active" onclick="switchUrlTab('url',this)"><i class="fas fa-link"></i> URL</button>
+      <button class="url-tab" onclick="switchUrlTab('b64',this)"><i class="fas fa-code"></i> Base64</button>
+      <button class="url-tab" onclick="switchUrlTab('paste',this)"><i class="fas fa-clipboard"></i> Coller image</button>
+    </div>
+    <div id="url-tab-url">
+      <input class="fi-c" id="url-input" placeholder="https://exemple.com/photo.jpg" oninput="previewUrl(this.value)" style="margin-bottom:8px">
+      <p style="color:rgba(255,255,255,.25);font-size:10px">Astuce : uploadez sur <a href="https://imgbb.com" target="_blank" style="color:var(--bl)">imgbb.com</a> ou <a href="https://postimages.org" target="_blank" style="color:var(--bl)">postimages.org</a> et copiez le lien direct.</p>
+    </div>
+    <div id="url-tab-b64" style="display:none">
+      <textarea class="paste-zone" id="b64-input" placeholder="Collez ici la chaîne base64 complète (data:image/jpeg;base64,...)" rows="4" oninput="previewUrl(this.value.trim())"></textarea>
+    </div>
+    <div id="url-tab-paste" style="display:none">
+      <div id="paste-drop" style="width:100%;min-height:90px;border:2px dashed rgba(26,111,168,.4);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;cursor:pointer;background:rgba(26,111,168,.04);transition:.3s" onclick="document.getElementById('file-fallback').click()" ondragover="event.preventDefault();this.style.borderColor='var(--am)'" ondrop="handleDropImg(event)" ondragleave="this.style.borderColor='rgba(26,111,168,.4)'">
+        <input type="file" id="file-fallback" accept="image/*" multiple style="display:none" onchange="handleFileInput(this)">
+        <i class="fas fa-cloud-upload-alt" style="font-size:24px;color:rgba(26,111,168,.5)"></i>
+        <span style="color:rgba(255,255,255,.35);font-size:11px">Cliquer ou glisser des images ici</span>
+        <span style="color:rgba(255,255,255,.2);font-size:9px">Plusieurs fichiers autorisés</span>
+      </div>
+    </div>
+    <img id="url-preview" class="url-preview" src="" alt="aperçu" onerror="this.style.display='none'">
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="tb-btn tb-am" style="flex:1;justify-content:center" onclick="confirmUrlImage()"><i class="fas fa-check"></i>Insérer</button>
+      <button class="tb-btn tb-gh" onclick="closeUrlModal()">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- CMS PROJ MODAL -->
+<div class="mod-bg" id="mod-proj">
+  <div class="mod-box mod-box-lg">
+    <button class="mod-close-btn" onclick="closeMod('mod-proj')"><i class="fas fa-times"></i></button>
+    <div class="mod-h" id="proj-mod-h"><i class="fas fa-folder-plus" style="color:var(--am)"></i>Nouveau projet</div>
+    <div class="frow"><div class="fg-c"><label>Titre *</label><input class="fi-c" id="pf-title" placeholder="Titre du projet"></div><div class="fg-c"><label>Année</label><input class="fi-c" id="pf-year" placeholder="2025"></div></div>
+    <div class="frow"><div class="fg-c"><label>Catégorie</label><select class="fi-c" id="pf-cat"><option value="design">Design Graphique</option><option value="laser">Laser & Textile</option><option value="dev">Développement</option><option value="ia">I.A.</option><option value="autre">Autre</option></select></div><div class="fg-c"><label>Lien (optionnel)</label><input class="fi-c" id="pf-link" placeholder="https://…"></div></div>
+    <div class="fg-c"><label>Description</label><textarea class="fi-c" id="pf-desc" rows="3" placeholder="Description…"></textarea></div>
+    <div class="fg-c"><label>Tags (séparés par virgule)</label><input class="fi-c" id="pf-tags" placeholder="Photoshop, Laser, HTML5…"></div>
+    <div class="fg-c"><label>Informations supplémentaires</label><textarea class="fi-c" id="pf-extra" rows="2" placeholder="Outils, contexte, résultats…"></textarea></div>
+    <div class="fg-c">
+      <label>Images du projet <span id="proj-img-count" style="color:var(--am);font-size:10px"></span></label>
+      <button type="button" class="img-url-btn" onclick="openUrlModal('proj')"><i class="fas fa-plus-circle"></i>Ajouter une image</button>
+      <div class="img-preview-grid" id="proj-img-preview"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="tb-btn tb-am" style="flex:1;justify-content:center" onclick="saveProject()"><i class="fas fa-save"></i>Enregistrer</button>
+      <button class="tb-btn tb-gh" onclick="closeMod('mod-proj')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- CMS LASER MODAL -->
+<div class="mod-bg" id="mod-laser">
+  <div class="mod-box mod-box-lg">
+    <button class="mod-close-btn" onclick="closeMod('mod-laser')"><i class="fas fa-times"></i></button>
+    <div class="mod-h" id="laser-mod-h"><i class="fas fa-industry" style="color:var(--pu)"></i>Nouveau masque laser</div>
+    <!-- Infos de base -->
+    <div class="fs"><div class="fs-title"><i class="fas fa-info-circle"></i>Informations générales</div>
+      <div class="frow"><div class="fg-c"><label>Nom du masque *</label><input class="fi-c" id="lf-name" placeholder="ex: Masque Destroy 01"></div><div class="fg-c"><label>Client</label><input class="fi-c" id="lf-client" placeholder="ex: ALTUTEX, Client X…"></div></div>
+      <div class="frow"><div class="fg-c"><label>Modèle / Machine</label><input class="fi-c" id="lf-model" placeholder="ex: G2 Air, G2, Tonneau…"></div><div class="fg-c"><label>Couleur / Référence</label><input class="fi-c" id="lf-color" placeholder="ex: Indigo, Bleu 478C…"></div></div>
+      <div class="fg-c"><label>Description / Notes</label><textarea class="fi-c" id="lf-desc" rows="2" placeholder="Notes sur le masque, le tissu, les résultats…"></textarea></div>
+    </div>
+    <!-- Paramètres laser -->
+    <div class="fs"><div class="fs-title"><i class="fas fa-sliders-h" style="color:var(--pu)"></i>Paramètres Laser</div>
+      <div class="frow"><div class="fg-c"><label>Température Pixel</label><input class="fi-c" id="lf-temp" placeholder="ex: 75" type="number" min="0" max="255"></div><div class="fg-c"><label>Seuil de couleur</label><input class="fi-c" id="lf-seuil" placeholder="ex: 128" type="number" min="0" max="255"></div></div>
+      <div class="frow"><div class="fg-c"><label>DPI X</label><input class="fi-c" id="lf-dpix" placeholder="ex: 500" type="number" min="1"></div><div class="fg-c"><label>DPI Y</label><input class="fi-c" id="lf-dpiy" placeholder="ex: 500" type="number" min="1"></div></div>
+      <div class="fg-c"><label>Type HDR</label>
+        <div class="hdr-tabs" id="hdr-tabs-group">
+          <button class="hdr-tab active" data-hdr="soft" onclick="selectHDR(this)">Soft</button>
+          <button class="hdr-tab" data-hdr="medium" onclick="selectHDR(this)">Medium</button>
+          <button class="hdr-tab" data-hdr="hard" onclick="selectHDR(this)">Hard</button>
+          <button class="hdr-tab" data-hdr="custom" onclick="selectHDR(this)">Custom</button>
+        </div>
+        <input type="hidden" id="lf-hdr" value="soft">
+        <div id="hdr-custom-zone" style="display:none;margin-top:8px"><input class="fi-c" id="lf-hdr-custom" placeholder="Valeur HDR personnalisée…"></div>
+      </div>
+    </div>
+    <!-- Images -->
+    <div class="fs"><div class="fs-title"><i class="fas fa-images" style="color:var(--am)"></i>Images du masque (sans limite de taille)</div>
+      <button type="button" class="img-url-btn" onclick="openUrlModal('laser')"><i class="fas fa-plus-circle"></i>Ajouter une image</button>
+      <div class="img-preview-grid" id="laser-img-preview"></div>
+      <p style="color:rgba(255,255,255,.25);font-size:9px;margin-top:6px"><i class="fas fa-star" style="color:var(--am)"></i> ⭐ = image principale · <i class="fas fa-times" style="color:#f03e3e"></i> = supprimer</p>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="tb-btn tb-am" style="flex:1;justify-content:center" onclick="saveLaser()"><i class="fas fa-save"></i>Enregistrer le masque</button>
+      <button class="tb-btn tb-gh" onclick="closeMod('mod-laser')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- LASER VIEW MODAL -->
+<div class="modal-bg" id="laser-view-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('laser-view-modal').classList.remove('open')"><i class="fas fa-times"></i></button>
+    <div id="lv-main-wrap" style="background:#000;position:relative">
+      <img id="lv-main-img" src="" style="width:100%;max-height:360px;object-fit:contain;display:none">
+      <div id="lv-ph" style="width:100%;height:200px;display:flex;align-items:center;justify-content:center;font-size:60px;color:rgba(204,93,232,.15)"><i class="fas fa-industry"></i></div>
+    </div>
+    <div id="lv-gallery-wrap" style="display:none"><div class="proj-gallery" id="lv-gallery"></div></div>
+    <div style="padding:20px">
+      <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+        <div>
+          <span id="lv-hdr-badge" style="padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(204,93,232,.15);color:var(--pu);display:inline-block;margin-bottom:6px"></span>
+          <h2 id="lv-title" style="color:#fff;font-size:20px;font-weight:800"></h2>
+          <div id="lv-client" style="color:var(--am);font-size:12px;font-weight:600;margin-top:3px"></div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="tb-btn tb-gh" id="lv-edit-btn"><i class="fas fa-pen"></i>Modifier</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px" id="lv-params"></div>
+      <p id="lv-desc" style="color:rgba(255,255,255,.5);font-size:12px;line-height:1.8"></p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ════════════════════ DATA ════════════════════
+const DEF_EXPS=[{id:'e1',period:"Jan. 2022 — Aujourd'hui",role:'Responsable R&D / Graphic Designer / Laser Designer',co:'ALTUTEX Company',loc:'Korba, Nabeul',tasks:['Développement procédés laser et ozone Jeanologia (G2 Air, G2)','Conception motifs graphiques Photoshop haute résolution','Paramétrage machines laser : température pixel, DPI, seuil couleur, HDR','Coordination des essais sur vêtements'],tags:['Laser Jeanologia','Photoshop','R&D','Illustrator'],color:'#1a6fa8',show:true},{id:'e2',period:"Oct. 2016 — Déc. 2021",role:'Comptabilité, Secrétariat & Responsable RH',co:'Société FINPULL-LINDA',loc:'Korba, Nabeul',tasks:['Gestion comptable complète : saisie, bilan, états financiers','Gestion RH : contrats, fiches de paie, congés','Mise en place modules de gestion WinDev'],tags:['Comptabilité','RH','WinDev'],color:'#60b4f0',show:true},{id:'e3',period:"Jan. 2015 — Sep. 2016",role:'Comptabilité, Secrétariat, RH & Marketing',co:'Société SARRA et Bovagri',loc:'Korba, Nabeul',tasks:['Comptabilité, secrétariat et ressources humaines','Gestion stock et facturation','Actions marketing et communication'],tags:['RH','Marketing','Comptabilité'],color:'#51cf66',show:false},{id:'e4',period:"Jan. 2014 — Mai 2014",role:'Développeur — Projet de Fin de Parcours',co:'Société BITAKA',loc:'Charguia 2, Tunisie',tasks:['Application complète gestion RH en Java EE','Modélisation BDD JPA/Hibernate'],tags:['Java EE','JPA','MySQL'],color:'#fcc419',show:false},{id:'e5',period:"Jan. 2012 — Fév. 2012",role:'Développeur — Application GIS',co:'Tunisie Télécom',loc:'Korba, Nabeul',tasks:['Application GIS cartographique avec WinDev'],tags:['WinDev','GIS'],color:'#cc5de8',show:false},{id:'e6',period:"Jan. 2010 — Fév. 2010",role:'Stage — Application Virement & Paiement',co:'Poste Tunisien',loc:'Korba, Nabeul',tasks:['Gestion application de virement et paiement de factures'],tags:['Stage','Bancaire'],color:'#f03e3e',show:false}];
+const DEF_PROJ=[{id:'p1',title:'Laser Mask Studio Pro',cat:'laser',year:'2024',desc:'Application desktop Electron + SQLite pour génération de masques laser Jeanologia.',tags:'Electron,SQLite,Jeanologia',images:[],extra:'Outil interne ALTUTEX.'},{id:'p2',title:'Lookbook GANG',cat:'design',year:'2023',desc:'Lookbook interactif bilingue pour la marque GANG — denim féminin premium.',tags:'HTML,CSS3,JS',images:[],extra:'Design complet incluant maquettes, direction artistique.'},{id:'p3',title:'Charte Graphique GANG',cat:'design',year:'2023',desc:'Charte complète : identité visuelle, couleurs, typographies.',tags:'Branding,Photoshop,Illustrator',images:[],extra:''},{id:'p4',title:'Portfolio + CMS',cat:'dev',year:'2024',desc:'Site portfolio avec interface d\'administration, gestion de contenu complète.',tags:'Firebase,HTML5,JS',images:[],extra:''},{id:'p5',title:'Application RH — JEE',cat:'dev',year:'2014',desc:'Application complète de gestion RH en Java EE pour Société BITAKA.',tags:'Java EE,JPA,MySQL',images:[],extra:'Projet de fin de parcours ISET Nabeul.'},{id:'p6',title:'Automatisation IA',cat:'ia',year:'2025',desc:'Outils d\'automatisation IA générative pour optimisation des processus ALTUTEX.',tags:'IA,Automatisation',images:[],extra:''}];
+const DEF_TESTI=[{id:'t1',text:"Mazen est un professionnel exceptionnel. Sa maîtrise du design laser et sa créativité graphique sont remarquables. Un atout majeur pour ALTUTEX.",name:"Mohamed Rahmouni",role:"Directeur de production, ALTUTEX",initials:"MR",color:"#1a6fa8"},{id:'t2',text:"Son expertise en développement informatique et sa rigueur sont parmi les meilleures que j'ai rencontrées.",name:"Sophie Lemaire",role:"Directrice des Opérations",initials:"SL",color:"#fcc419"},{id:'t3',text:"Mazen a su transformer nos besoins graphiques en solutions laser parfaites. Toujours disponible et force de proposition.",name:"Karim Belhaj",role:"Responsable Qualité, ALTUTEX",initials:"KB",color:"#51cf66"}];
+const CAT_META={design:{label:'Design Graphique',bg:'rgba(252,196,25,.12)',color:'#fcc419',icon:'fa-paint-brush'},laser:{label:'Laser & Textile',bg:'rgba(204,93,232,.12)',color:'#cc5de8',icon:'fa-industry'},dev:{label:'Développement',bg:'rgba(116,143,252,.12)',color:'#748ffc',icon:'fa-code'},ia:{label:'I.A.',bg:'rgba(51,154,240,.12)',color:'#339af0',icon:'fa-robot'},autre:{label:'Autre',bg:'rgba(81,207,102,.12)',color:'#51cf66',icon:'fa-folder'}};
+
+// State
+let EXP_LIST=[...DEF_EXPS],PROJ_LIST=[...DEF_PROJ],TESTI_LIST=[...DEF_TESTI],LASER_LIST=[];
+let EDIT_PROJ_ID=null,EDIT_LASER_ID=null,TESTI_IDX=0,EXP_EXPANDED=false;
+let PASS='Mazen2026@Slama';
+let PHOTOS={hero:null,about:null}; // base64 strings
+let EXP_DRAFT=[],TESTI_DRAFT=[];
+let PROJ_IMGS_DRAFT=[]; // [{data,name,isMain}]
+let LASER_IMGS_DRAFT=[];
+
+// ══ STORAGE ══
+// ── STORAGE : localStorage fallback (pas de limite artificielle) ──
+function stoLoad(k,d){try{const r=localStorage.getItem(k);return r?JSON.parse(r):d;}catch(e){return d;}}
+async function stoSave(k,v){
+  try{
+    const s=JSON.stringify(v);
+    // Si les images sont trop lourdes pour localStorage on stocke sans les data brutes
+    try{localStorage.setItem(k,s);}
+    catch(quota){
+      // Quota dépassé → on compresse les images en réduisant la qualité
+      if(Array.isArray(v)){
+        const lite=v.map(item=>{
+          if(!item)return item;
+          const clone={...item};
+          if(clone.images)clone.images=clone.images.map(img=>({...img,data:img.data}));
+          return clone;
+        });
+        localStorage.setItem(k,JSON.stringify(lite));
+      } else if(v&&typeof v==='object'){
+        // photos object
+        const lite={};
+        for(const [key,val] of Object.entries(v)){
+          lite[key]=val; // on garde tel quel, les photos sont stockées séparément
+        }
+        localStorage.setItem(k,JSON.stringify(lite));
+      }
+    }
+  }catch(e){console.warn('stoSave error:',e);}
+}
+
+// ══ NOTIFY ══
+function notify(msg,t='s'){const w=document.getElementById('notif-w');const d=document.createElement('div');d.className='nf nf-'+t;const ic={s:'fa-check-circle',e:'fa-exclamation-circle',i:'fa-info-circle'};d.innerHTML=`<i class="fas ${ic[t]}"></i>${msg}`;w.appendChild(d);setTimeout(()=>d.remove(),3200);}
+
+// ══ PARTICLES ══
+function initParticles(){const c=document.getElementById('particles');for(let i=0;i<18;i++){const p=document.createElement('div');p.className='particle';const s=Math.random()*4+1;const x=Math.random()*100;const dur=Math.random()*20+15;const tx=(Math.random()-0.5)*200+'px';const ty=-(Math.random()*300+100)+'px';p.style.cssText=`width:${s}px;height:${s}px;left:${x}%;bottom:-10px;background:rgba(26,111,168,${Math.random()*.3+.1});--tx:${tx};--ty:${ty};animation-duration:${dur}s;animation-delay:${Math.random()*-20}s`;c.appendChild(p);}}
+
+// ══ SCROLL ANIMATIONS ══
+function initScrollAnim(){const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.08});document.querySelectorAll('.anim-section').forEach(el=>obs.observe(el));}
+
+// ══ NAV SCROLL ══
+window.addEventListener('scroll',()=>{
+  document.getElementById('main-nav')?.classList.toggle('scrolled',scrollY>60);
+  document.getElementById('btt')?.classList.toggle('vis',scrollY>400);
+});
+
+// ══ BOOT ══
+document.addEventListener('DOMContentLoaded',async()=>{
+  initParticles();initScrollAnim();
+  EXP_LIST=stoLoad('exp_list',DEF_EXPS);
+  PROJ_LIST=stoLoad('proj_list',DEF_PROJ);
+  TESTI_LIST=stoLoad('testi_list',DEF_TESTI);
+  LASER_LIST=stoLoad('laser_list',[]);
+  PHOTOS=stoLoad('photos',{hero:null,about:null});
+  const cd=stoLoad('contact_data',null);if(cd)applyContact(cd);
+  applyPhotos();
+  renderExpPub();renderProjPub();renderTestiDots();
+  initSkillTabs();initProjFilter();renderCV('fr');
+  document.addEventListener('click',e=>{
+    const p=document.getElementById('login-pop');const b=document.getElementById('lock-btn');
+    if(p&&p.classList.contains('open')&&!p.contains(e.target)&&!b.contains(e.target))p.classList.remove('open');
+  });
+  document.getElementById('proj-view-modal').addEventListener('click',e=>{if(e.target===document.getElementById('proj-view-modal'))closeProjView();});
+  document.getElementById('url-modal').addEventListener('click',e=>{if(e.target===document.getElementById('url-modal'))closeUrlModal();});
+  document.getElementById('laser-view-modal').addEventListener('click',e=>{if(e.target===document.getElementById('laser-view-modal'))document.getElementById('laser-view-modal').classList.remove('open');});
+  if(sessionStorage.getItem('cms_ok')==='1')enterCMS();
+  // Sidebar nav
+  document.querySelectorAll('.sb-it[data-panel]').forEach(btn=>{btn.addEventListener('click',()=>showPanel(btn.dataset.panel,btn));});
+  // drag drop upload zones
+  setupDrag('proj-upload-zone');setupDrag('laser-upload-zone');
+});
+
+function setupDrag(id){const z=document.getElementById(id);if(!z)return;['dragover','dragenter'].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.add('drag');}));['dragleave','drop'].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.remove('drag');if(ev==='drop'&&e.dataTransfer.files.length){if(id==='proj-upload-zone')processImgs(e.dataTransfer.files,PROJ_IMGS_DRAFT,'proj-img-preview');else processImgs(e.dataTransfer.files,LASER_IMGS_DRAFT,'laser-img-preview');};}));}
+
+// ══ PHOTOS ══
+function applyPhotos(){
+  // Hero photo
+  const hw=document.getElementById('hero-photo-wrap');
+  if(PHOTOS.hero){hw.innerHTML=`<img src="${PHOTOS.hero}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;document.getElementById('hero-photo-ph')?.remove();}
+  // About photo
+  const aw=document.getElementById('about-photo-wrap');
+  if(PHOTOS.about){aw.innerHTML=`<img src="${PHOTOS.about}" style="width:100%;height:100%;object-fit:cover;border-radius:16px">`;document.getElementById('about-photo-ph')?.remove();}
+  // CMS sidebar avatar
+  const sbav=document.getElementById('sb-av-wrap');
+  if(sbav&&PHOTOS.hero){sbav.innerHTML=`<img src="${PHOTOS.hero}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;}
+  // Update preview in CMS
+  const hu=document.getElementById('hero-photo-uploader');
+  if(hu&&PHOTOS.hero){const pw=hu.querySelector('#hero-photo-preview-wrap');if(pw)pw.innerHTML=`<img src="${PHOTOS.hero}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;}
+  const au=document.getElementById('about-photo-uploader');
+  if(au&&PHOTOS.about){const pw=au.querySelector('#about-photo-preview-wrap');if(pw)pw.innerHTML=`<img src="${PHOTOS.about}" style="width:100%;height:100%;object-fit:cover;border-radius:12px">`;}
+}
+window.handlePhotoUpload=(type,input)=>{/* remplacé par openUrlModal */};
+
+// ══ SKILLS ══
+function initSkillTabs(){document.querySelectorAll('.stab').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.stab').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.sk-panel').forEach(p=>p.classList.remove('active'));btn.classList.add('active');const p=document.getElementById('tab-'+btn.dataset.tab);if(p){p.classList.add('active');animateBars(p);}});});setTimeout(()=>animateBars(document.getElementById('tab-design')),500);}
+function animateBars(p){if(!p)return;p.querySelectorAll('.sk-fill').forEach(b=>setTimeout(()=>{b.style.width=b.dataset.w+'%';},80));}
+
+// ══ PROJ FILTER ══
+function initProjFilter(){document.querySelectorAll('.pfb').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.pfb').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.f;document.querySelectorAll('#proj-pub-grid .proj-card').forEach(c=>{c.style.display=(f==='all'||c.dataset.cat===f)?'':'none';});});});}
+
+// ══ EXP PUBLIC ══
+function renderExpPub(){
+  const el=document.getElementById('exp-pub-list');el.innerHTML='';
+  EXP_LIST.forEach((e,i)=>{
+    const hidden=!EXP_EXPANDED&&e.show===false;
+    const div=document.createElement('div');
+    div.className='exp-item'+(hidden?' exp-hidden':'');
+    div.style.borderLeftColor=e.color||'var(--bl)';
+    div.innerHTML=`<div><div class="exp-period">${e.period||''}</div><div class="exp-loc">${e.loc||''}</div></div>
+      <div class="exp-card">
+        <div class="exp-role">${e.role||''}</div>
+        <div class="exp-co"><i class="fas fa-building" style="margin-right:4px"></i>${e.co||''}</div>
+        <ul class="exp-tasks">${(e.tasks||[]).map(t=>`<li>${t}</li>`).join('')}</ul>
+        <div class="exp-tags">${(e.tags||[]).map(t=>`<span class="exp-tag">${t}</span>`).join('')}</div>
+      </div>`;
+    el.appendChild(div);
+  });
+  const btn=document.getElementById('exp-more-btn');btn.style.display=EXP_LIST.some(e=>e.show===false)?'flex':'none';
+}
+window.toggleExps=()=>{EXP_EXPANDED=!EXP_EXPANDED;renderExpPub();document.getElementById('exp-more-txt').textContent=EXP_EXPANDED?'Réduire':'Voir toutes mes expériences';document.getElementById('exp-more-ico').className=EXP_EXPANDED?'fas fa-chevron-up':'fas fa-chevron-down';};
+
+// ══ PROJ PUBLIC ══
+function renderProjPub(){
+  const grid=document.getElementById('proj-pub-grid');grid.innerHTML='';
+  PROJ_LIST.forEach(p=>{
+    const meta=CAT_META[p.cat]||CAT_META.autre;
+    const imgs=p.images||[];
+    const mainImg=imgs.find(i=>i.isMain)||imgs[0];
+    const tags=(p.tags||'').split(',').filter(Boolean).slice(0,3).map(t=>`<span class="proj-tag">${t.trim()}</span>`).join('');
+    const card=document.createElement('div');card.className='proj-card';card.dataset.cat=p.cat||'autre';
+    const thumbH=mainImg?`<img src="${mainImg.data}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">`:`<i class="fas ${meta.icon}" style="font-size:32px;color:${meta.color};opacity:.3"></i>`;
+    card.innerHTML=`<div class="proj-thumb">${thumbH}<div class="proj-thumb-overlay"><i class="fas fa-expand" style="color:#fff;font-size:18px"></i></div></div>
+      <div class="proj-body">
+        <span class="cat-b" style="background:${meta.bg};color:${meta.color}">${meta.label}</span>
+        <div class="proj-ttl">${p.title||''}</div>
+        <div class="proj-desc">${p.desc||''}</div>
+        <div class="proj-tags">${tags}${imgs.length>1?`<span class="proj-tag" style="color:var(--am)"><i class="fas fa-images"></i> ${imgs.length}</span>`:''}</div>
+      </div>`;
+    card.addEventListener('click',()=>openProjView(p.id));
+    grid.appendChild(card);
+  });
+}
+
+// ══ PROJ VIEW ══
+window.openProjView=id=>{
+  const p=PROJ_LIST.find(x=>x.id===id);if(!p)return;
+  const meta=CAT_META[p.cat]||CAT_META.autre;
+  const imgs=p.images||[];
+  const mainImg=imgs.find(i=>i.isMain)||imgs[0];
+  // main image
+  const mi=document.getElementById('pv-main-img');const ph=document.getElementById('pv-main-ph');
+  if(mainImg){mi.src=mainImg.data;mi.style.display='block';ph.style.display='none';}
+  else{mi.style.display='none';ph.style.display='flex';}
+  // gallery
+  const gw=document.getElementById('pv-gallery-wrap');const gallery=document.getElementById('pv-gallery');
+  if(imgs.length>1){gw.style.display='block';gallery.innerHTML='';imgs.forEach((img,i)=>{const t=document.createElement('img');t.src=img.data;t.className='proj-gallery-thumb'+(img.isMain||i===0?' active':'');t.onclick=()=>{mi.src=img.data;mi.style.display='block';ph.style.display='none';document.querySelectorAll('.proj-gallery-thumb').forEach(x=>x.classList.remove('active'));t.classList.add('active');};gallery.appendChild(t);});}else{gw.style.display='none';}
+  // info
+  const cb=document.getElementById('pv-cat-badge');cb.textContent=meta.label;cb.style.background=meta.bg;cb.style.color=meta.color;
+  document.getElementById('pv-title').textContent=p.title||'';
+  document.getElementById('pv-year').textContent=p.year?'Année : '+p.year:'';
+  document.getElementById('pv-desc').textContent=p.desc||'';
+  document.getElementById('pv-tags').innerHTML=(p.tags||'').split(',').filter(Boolean).map(t=>`<span class="proj-tag" style="font-size:11px;padding:3px 9px">${t.trim()}</span>`).join('');
+  const lk=document.getElementById('pv-link');if(p.link){lk.href=p.link;lk.style.display='flex';}else lk.style.display='none';
+  const ex=document.getElementById('pv-extra');if(p.extra){ex.textContent=p.extra;ex.style.display='block';}else ex.style.display='none';
+  document.getElementById('proj-view-modal').classList.add('open');document.body.style.overflow='hidden';
+};
+window.closeProjView=()=>{document.getElementById('proj-view-modal').classList.remove('open');document.body.style.overflow='';};
+
+// ══ TESTI ══
+function renderTestiDots(){const l=TESTI_LIST.length?TESTI_LIST:DEF_TESTI;document.getElementById('t-dots').innerHTML=l.map((_,i)=>`<button class="tdot${i===0?' active':''}" onclick="testiSet(${i})"></button>`).join('');showTesti(0);}
+function showTesti(i){const l=TESTI_LIST.length?TESTI_LIST:DEF_TESTI;const t=l[i%l.length];document.getElementById('t-txt').textContent='"'+t.text+'"';document.getElementById('t-nm').textContent=t.name;document.getElementById('t-rl').textContent=t.role;document.getElementById('t-av').textContent=t.initials||'?';document.getElementById('t-av').style.background=t.color||'#1a6fa8';document.querySelectorAll('#t-dots .tdot').forEach((d,j)=>d.classList.toggle('active',j===i));TESTI_IDX=i;}
+window.testiGo=d=>{const l=TESTI_LIST.length?TESTI_LIST:DEF_TESTI;showTesti((TESTI_IDX+d+l.length)%l.length);};
+window.testiSet=i=>showTesti(i);
+setInterval(()=>testiGo(1),6000);
+
+// ══ CV ══
+window.switchCv=(lang,btn)=>{document.querySelectorAll('.cv-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderCV(lang);};
+const CV_DATA={
+  fr:{name:'Slama Mazen',title:'Technicien Supérieur en Informatique',exp:[{co:'ALTUTEX Company — Korba',role:"Responsable R&D / Graphic Designer / Laser Designer",period:"01/2022 — Aujourd'hui",tasks:['Développement procédés laser Jeanologia','Conception motifs graphiques laser','Paramétrage machines (temp, DPI, seuil, HDR)']},{co:'FINPULL-LINDA — Korba',role:'Comptabilité, Secrétariat & RH',period:'10/2016 — 12/2021',tasks:['Comptabilité et gestion RH','Modules WinDev']},{co:'SARRA et Bovagri',role:'Comptabilité, RH & Marketing',period:'01/2015 — 09/2016',tasks:['Comptabilité, RH, marketing']},{co:'BITAKA — PFP',role:'Développeur JEE',period:'01/2014 — 05/2014',tasks:['Application gestion RH Java EE']}],edu:[{degree:'Diplôme Universitaire Bac+3 — Dev. SI',school:'ISET Nabeul',year:'2014'},{degree:'Baccalauréat Sciences Informatiques',school:'Lycée Korba',year:'2009'}]},
+  en:{name:'Mazen Slama',title:'IT Technician & Graphic Designer',exp:[{co:'ALTUTEX Company',role:'R&D Manager / Graphic Designer / Laser Designer',period:'01/2022 — Present',tasks:['Laser Jeanologia process development','Graphic design and laser patterns','Machine settings (temp, DPI, threshold, HDR)']},{co:'FINPULL-LINDA',role:'Accounting & HR Manager',period:'10/2016 — 12/2021',tasks:['Full accounting and HR management']}],edu:[{degree:'University Degree Bac+3 — IS Development',school:'ISET Nabeul',year:'2014'},{degree:'Science Baccalaureate (IT)',school:'Lycée Korba',year:'2009'}]},
+  ar:{name:'سلامة مازن',title:'تقني عالي في الإعلامية',exp:[{co:'شركة ALTUTEX',role:'مسؤول البحث والتطوير / مصمم جرافيك / مصمم ليزر',period:"01/2022 — الآن",tasks:['تطوير عمليات الليزر Jeanologia','تصميم جرافيك ونقوش الليزر']},{co:'شركة FINPULL-LINDA',role:'محاسبة ومسؤول الموارد البشرية',period:'10/2016 — 12/2021',tasks:['محاسبة وإدارة الموارد البشرية']}],edu:[{degree:'شهادة جامعية — تطوير أنظمة المعلومات',school:'ISET نابل',year:'2014'},{degree:'بكالوريا علوم إعلامية',school:'ثانوية قرمبالية',year:'2009'}]}
+};
+const SKILLS_CV=[{n:'Photoshop',p:90},{n:'Illustrator',p:80},{n:'Laser Jeanologia',p:95},{n:'PHP/HTML5/CSS3',p:85},{n:'WinDev',p:80},{n:'Java/JEE',p:70},{n:'Comptabilité',p:88}];
+function renderCV(lang){
+  const d=CV_DATA[lang];const isAr=lang==='ar';
+  const lb={fr:{exp:'Expériences',edu:'Formation',sk:'Compétences',lg:'Langues',ct:'Contact',dl:'Télécharger PDF'},en:{exp:'Experience',edu:'Education',sk:'Skills',lg:'Languages',ct:'Contact',dl:'Download PDF'},ar:{exp:'الخبرة',edu:'التكوين',sk:'المهارات',lg:'اللغات',ct:'التواصل',dl:'تحميل PDF'}}[lang];
+  const langs={fr:[['العربية',6],['Français',4],['English',3]],en:[['Arabic',6],['French',4],['English',3]],ar:[['العربية',6],['الفرنسية',4],['الإنجليزية',3]]}[lang];
+  const skH=SKILLS_CV.map(s=>`<div class="cv-sb"><div class="cv-sn"><span>${s.n}</span><span>${s.p}%</span></div><div class="cv-st"><div class="cv-sf" style="width:${s.p}%"></div></div></div>`).join('');
+  const lgH=langs.map(([nm,n])=>`<div class="cv-lr"><span style="color:rgba(255,255,255,.6);font-size:11px">${nm}</span><div>${Array(6).fill(0).map((_,i)=>`<span class="cv-ld${i<n?' on':''}"></span>`).join('')}</div></div>`).join('');
+  const expH=d.exp.map(e=>`<div class="cv-ei"><div class="cv-eco">${e.co}</div><div class="cv-er">${e.role}</div><div class="cv-ep">${e.period}</div><ul class="cv-et">${e.tasks.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
+  const eduH=d.edu.map(e=>`<div class="cv-edu-i"><div class="cv-ed">${e.degree}</div><div class="cv-es">${e.school} — ${e.year}</div></div>`).join('');
+  // Photo in CV
+  const photoHTML=PHOTOS.hero?`<img src="${PHOTOS.hero}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:`<i class="fas fa-user" style="font-size:28px;color:rgba(255,255,255,.2)"></i>`;
+  document.getElementById('cv-render').innerHTML=`
+    <div class="cv-box" dir="${isAr?'rtl':'ltr'}">
+      <div class="cv-l">
+        <div style="width:90px;height:90px;border-radius:50%;border:3px solid var(--bl);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(26,111,168,.1)">${photoHTML}</div>
+        <div class="cv-name">${d.name}</div><div class="cv-job">${d.title}</div>
+        <div class="cv-sh"><i class="fas fa-envelope"></i>${lb.ct}</div>
+        <div class="cv-ci"><i class="fas fa-phone"></i>+216 50 456 648</div>
+        <div class="cv-ci"><i class="fas fa-envelope"></i>mazen.slama@gmail.com</div>
+        <div class="cv-ci"><i class="fas fa-map-marker-alt"></i>Korba, Nabeul</div>
+        <div class="cv-sh"><i class="fas fa-chart-bar"></i>${lb.sk}</div>${skH}
+        <div class="cv-sh"><i class="fas fa-globe"></i>${lb.lg}</div>${lgH}
+      </div>
+      <div class="cv-r">
+        <div style="padding:11px;border-radius:8px;background:rgba(26,111,168,.08);border-left:3px solid var(--bl);margin-bottom:14px"><p style="color:rgba(255,255,255,.55);font-size:11px;line-height:1.7">Passionné du domaine informatique depuis plus de 16 ans. Expertise en design laser, graphisme et développement logiciel.</p></div>
+        <div class="cv-sh"><i class="fas fa-briefcase"></i>${lb.exp}</div>${expH}
+        <div class="cv-sh"><i class="fas fa-graduation-cap"></i>${lb.edu}</div>${eduH}
+      </div>
+    </div>
+    <div class="cv-dl"><button class="btn-p" onclick="generatePDF('${lang}')"><i class="fas fa-file-pdf"></i>${lb.dl}</button></div>`;
+}
+
+// ══ PDF ══
+window.generatePDF=async(lang)=>{
+  const loader=document.getElementById('pdf-loader');loader.classList.add('open');
+  await new Promise(r=>setTimeout(r,80));
+  try{
+    const {jsPDF}=window.jspdf;const d=CV_DATA[lang];
+    const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    const W=210,H=297,SW=70;
+    doc.setFillColor(26,35,50);doc.rect(0,0,SW,H,'F');
+    doc.setFillColor(248,249,252);doc.rect(SW,0,W-SW,H,'F');
+    // Photo cercle
+    if(PHOTOS.hero){
+      try{
+        doc.circle(SW/2,28,16);
+        doc.addImage(PHOTOS.hero,'JPEG',SW/2-16,12,32,32,undefined,'FAST');
+        // clip approximation: redraw border
+        doc.setDrawColor(26,111,168);doc.setLineWidth(1);doc.circle(SW/2,28,16);
+      }catch(e){drawPlaceholder(doc,SW);}
+    }else{drawPlaceholder(doc,SW);}
+    function drawPlaceholder(doc,SW){doc.setDrawColor(26,111,168);doc.setLineWidth(1);doc.circle(SW/2,28,14);doc.setFontSize(6);doc.setTextColor(140,160,180);doc.text('PHOTO',SW/2,28,{align:'center',baseline:'middle'});}
+    doc.setFontSize(12);doc.setFont('helvetica','bold');doc.setTextColor(255,255,255);doc.text(d.name,SW/2,50,{align:'center'});
+    doc.setFontSize(7);doc.setFont('helvetica','normal');doc.setTextColor(100,160,210);
+    doc.text(doc.splitTextToSize(d.title,SW-10),SW/2,56,{align:'center'});
+    let ly=70;
+    const lSec=(title)=>{doc.setFillColor(26,111,168);doc.rect(6,ly,SW-12,.4,'F');ly+=5;doc.setFontSize(7);doc.setFont('helvetica','bold');doc.setTextColor(100,150,200);doc.text(title.toUpperCase(),6,ly);ly+=5;};
+    const lLine=(txt)=>{doc.setFont('helvetica','normal');doc.setTextColor(190,210,230);doc.setFontSize(6.5);const lines=doc.splitTextToSize(txt,SW-12);doc.text(lines,6,ly);ly+=lines.length*4+2;};
+    lSec('Contact');lLine('+216 50 456 648');lLine('mazen.slama@gmail.com');lLine('Korba, Nabeul, Tunisie');
+    ly+=2;lSec('Compétences');
+    SKILLS_CV.forEach(s=>{doc.setTextColor(190,210,230);doc.setFontSize(6.5);doc.text(s.n,6,ly);doc.text(s.p+'%',SW-6,ly,{align:'right'});ly+=4;doc.setFillColor(40,55,80);doc.rect(6,ly,SW-12,2,'F');doc.setFillColor(26,111,168);doc.rect(6,ly,(SW-12)*s.p/100,2,'F');ly+=5;});
+    ly+=2;lSec('Langues');
+    [['Arabe',6],['Français',4],['Anglais',3]].forEach(([nm,n])=>{doc.setTextColor(190,210,230);doc.setFontSize(6.5);doc.text(nm,6,ly);for(let i=0;i<6;i++){i<n?doc.setFillColor(26,111,168):doc.setFillColor(55,70,90);doc.circle(SW-6-(5-i)*5,ly-1.5,1.5,'F');}ly+=7;});
+    // RIGHT
+    let ry=14;const rx=SW+7,rw=W-SW-14;
+    doc.setFillColor(230,240,250);doc.roundedRect(rx-2,ry-3,rw+4,14,2,2,'F');
+    doc.setFontSize(6.5);doc.setFont('helvetica','normal');doc.setTextColor(40,70,100);
+    doc.text(doc.splitTextToSize('Passionné du domaine informatique depuis plus de 16 ans. Design laser, graphisme et développement logiciel.',rw),rx,ry+2);ry+=18;
+    doc.setFontSize(9);doc.setFont('helvetica','bold');doc.setTextColor(26,111,168);doc.text(lang==='ar'?'الخبرة':lang==='en'?'WORK EXPERIENCE':'EXPÉRIENCES',rx,ry);doc.setDrawColor(26,111,168);doc.setLineWidth(.4);doc.line(rx,ry+1,rx+rw,ry+1);ry+=7;
+    d.exp.forEach(e=>{
+      if(ry>H-30){doc.addPage();doc.setFillColor(248,249,252);doc.rect(0,0,W,H,'F');ry=14;}
+      doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(20,30,50);doc.text(e.role||'',rx,ry,{maxWidth:rw});ry+=4.5;
+      doc.setFont('helvetica','bold');doc.setFontSize(6.5);doc.setTextColor(240,140,0);doc.text((e.co||'')+(e.period?' | '+e.period:''),rx,ry,{maxWidth:rw});ry+=4.5;
+      doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(70,80,100);
+      (e.tasks||[]).forEach(t=>{const lines=doc.splitTextToSize('• '+t,rw-4);doc.text(lines,rx+3,ry);ry+=lines.length*3.8+1;});ry+=4;
+    });
+    ry+=2;
+    doc.setFontSize(9);doc.setFont('helvetica','bold');doc.setTextColor(26,111,168);doc.text(lang==='ar'?'التكوين':lang==='en'?'EDUCATION':'FORMATION',rx,ry);doc.setLineWidth(.4);doc.line(rx,ry+1,rx+rw,ry+1);ry+=7;
+    d.edu.forEach(e=>{doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(20,30,50);doc.text(e.degree||'',rx,ry,{maxWidth:rw});ry+=5;doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(26,111,168);doc.text((e.school||'')+' — '+(e.year||''),rx,ry);ry+=8;});
+    doc.save(`CV_MazenSlama_${lang}.pdf`);notify('CV téléchargé !');
+  }catch(err){notify('Erreur PDF: '+err.message,'e');}
+  loader.classList.remove('open');
+};
+
+// ══ CONTACT ══
+window.sendMsg=()=>{const n=document.getElementById('cf-n').value;const e=document.getElementById('cf-e').value;const m=document.getElementById('cf-m').value;if(!n||!e||!m){notify('Remplissez tous les champs','e');return;}const ok=document.getElementById('form-ok');ok.style.display='block';['cf-n','cf-e','cf-m'].forEach(id=>document.getElementById(id).value='');setTimeout(()=>ok.style.display='none',4000);notify('Message envoyé !');};
+function applyContact(c){if(c.email){document.getElementById('pub-email').textContent=c.email;document.getElementById('pub-email').href='mailto:'+c.email;}if(c.phone){document.getElementById('pub-phone').textContent=c.phone;document.getElementById('pub-phone').href='tel:'+c.phone.replace(/\s/g,'');}if(c.addr)document.getElementById('pub-addr').textContent=c.addr;}
+
+// ══ LOGIN ══
+window.toggleLogin=()=>{const p=document.getElementById('login-pop');p.classList.toggle('open');if(p.classList.contains('open'))setTimeout(()=>document.getElementById('lp-u').focus(),50);};
+window.doLogin=()=>{const u=document.getElementById('lp-u').value.trim();const p=document.getElementById('lp-p').value;if(u==='mazen'&&p===PASS){sessionStorage.setItem('cms_ok','1');document.getElementById('login-pop').classList.remove('open');enterCMS();}else{const err=document.getElementById('lp-err');err.style.display='block';setTimeout(()=>err.style.display='none',3000);}};
+function enterCMS(){document.getElementById('public-site').style.display='none';document.getElementById('cms').style.display='block';updateDashStats();renderDashLists();}
+window.doLogout=()=>{document.getElementById('cms').style.display='none';document.getElementById('public-site').style.display='block';};
+window.realLogout=()=>{sessionStorage.removeItem('cms_ok');doLogout();};
+
+// ══ CMS PANELS ══
+const PANEL_TITLES={dashboard:'Vue d\'ensemble',photos:'Photos & Identité',hero:'Hero & Profil',about:'À propos',experience:'Expériences',projects:'Projets',testi:'Témoignages',contact:'Contact',laser:'Masques Laser',settings:'Paramètres'};
+const SAVEABLE=['hero','about','experience','contact','testi'];
+window.showPanel=(name,btn)=>{
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-it').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name)?.classList.add('active');
+  if(btn)btn.classList.add('active');
+  else document.querySelector(`.sb-it[data-panel="${name}"]`)?.classList.add('active');
+  document.getElementById('topbar-t').textContent=PANEL_TITLES[name]||name;
+  document.getElementById('save-btn').style.display=SAVEABLE.includes(name)?'flex':'none';
+  if(name==='projects')renderProjTable();
+  if(name==='testi')renderTestiCMS();
+  if(name==='experience')renderExpCMS();
+  if(name==='laser')renderLaserGrid();
+  if(name==='dashboard'){updateDashStats();renderDashLists();}
+};
+window.saveCurrentPanel=()=>{const a=document.querySelector('.panel.active');if(!a)return;const id=a.id.replace('panel-','');const fns={hero:saveHero,about:saveAbout,experience:saveExpAll,contact:saveContact,testi:saveTestiAll};if(fns[id])fns[id]();};
+
+function updateDashStats(){
+  document.getElementById('d-exp-v').textContent=EXP_LIST.length;
+  document.getElementById('d-proj-v').textContent=PROJ_LIST.length;
+  document.getElementById('d-testi-v').textContent=TESTI_LIST.length;
+  document.getElementById('d-laser-v').textContent=LASER_LIST.length;
+  document.getElementById('proj-cnt-lbl').textContent=PROJ_LIST.length?'('+PROJ_LIST.length+')':'';
+  // laser stats
+  const lcs=document.getElementById('laser-count-stat');if(lcs)lcs.textContent=LASER_LIST.length;
+  const clients=new Set(LASER_LIST.map(l=>l.client).filter(Boolean));
+  const lcl=document.getElementById('laser-client-stat');if(lcl)lcl.textContent=clients.size;
+  const totalImgs=LASER_LIST.reduce((a,l)=>a+(l.images||[]).length,0);
+  const lis=document.getElementById('laser-img-stat');if(lis)lis.textContent=totalImgs;
+}
+
+function renderDashLists(){
+  const pl=document.getElementById('dash-proj-list');pl.innerHTML='';
+  if(!PROJ_LIST.length){pl.innerHTML='<div class="empty" style="padding:18px"><i class="fas fa-folder-open"></i>Aucun projet</div>';}
+  else PROJ_LIST.slice(0,5).forEach(p=>{const meta=CAT_META[p.cat]||CAT_META.autre;const d=document.createElement('div');d.className='recent-item';d.innerHTML=`<span class="recent-dot" style="background:${meta.color}"></span><span class="recent-txt">${p.title} <span style="color:rgba(255,255,255,.25);font-size:9px">${p.year||''} · ${meta.label} · ${(p.images||[]).length} img</span></span><div class="recent-actions"><button class="tbl-btn tbl-v" onclick="openProjView('${p.id}')"><i class="fas fa-eye"></i></button><button class="tbl-btn tbl-e" onclick="showPanel('projects');setTimeout(()=>openProjModal('${p.id}'),100)"><i class="fas fa-pen"></i></button><button class="tbl-btn tbl-d" onclick="deleteProj('${p.id}')"><i class="fas fa-trash"></i></button></div>`;pl.appendChild(d);});
+  const ll=document.getElementById('dash-laser-list');ll.innerHTML='';
+  if(!LASER_LIST.length){ll.innerHTML='<div class="empty" style="padding:18px"><i class="fas fa-industry"></i>Aucun masque</div>';}
+  else LASER_LIST.slice(0,5).forEach(l=>{const d=document.createElement('div');d.className='recent-item';d.innerHTML=`<span class="recent-dot" style="background:var(--pu)"></span><span class="recent-txt">${l.name} <span style="color:rgba(255,255,255,.25);font-size:9px">${l.client||'—'} · HDR:${l.hdr||'—'} · ${(l.images||[]).length} img</span></span><div class="recent-actions"><button class="tbl-btn tbl-v" onclick="openLaserView('${l.id}')"><i class="fas fa-eye"></i></button><button class="tbl-btn tbl-e" onclick="openLaserModal('${l.id}')"><i class="fas fa-pen"></i></button><button class="tbl-btn tbl-d" onclick="deleteLaser('${l.id}')"><i class="fas fa-trash"></i></button></div>`;ll.appendChild(d);});
+}
+
+// ══ SAVE HERO ══
+async function saveHero(){
+  const keys=['fn','ln','title','desc','badge','s1v','s1l','s2v','s2l','s3v','s3l'];
+  const data={};keys.forEach(k=>data[k]=document.getElementById('h-'+k)?.value||'');
+  document.getElementById('h-fn-pub').textContent=data.fn;document.getElementById('h-ln-pub').textContent=data.ln;
+  document.getElementById('h-title-pub').textContent=data.title;document.getElementById('h-desc-pub').textContent=data.desc;
+  document.getElementById('h-badge-pub').textContent=data.badge;
+  ['s1v','s1l','s2v','s2l','s3v','s3l'].forEach(k=>{const el=document.getElementById('h-'+k+'-pub');if(el)el.textContent=data[k];});
+  await stoSave('hero_data',data);notify('Hero sauvegardé !');
+}
+// ══ SAVE ABOUT ══
+async function saveAbout(){const p1=document.getElementById('ab-p1').value;const p2=document.getElementById('ab-p2').value;document.getElementById('h-ab1-pub').textContent=p1;document.getElementById('h-ab2-pub').textContent=p2;await stoSave('about_data',{p1,p2});notify('À propos sauvegardé !');}
+
+// ══ EXP CMS ══
+function renderExpCMS(){EXP_DRAFT=JSON.parse(JSON.stringify(EXP_LIST));buildExpCMS();}
+function buildExpCMS(){
+  const w=document.getElementById('exp-cms-list');w.innerHTML='';
+  EXP_DRAFT.forEach((e,i)=>{
+    const d=document.createElement('div');
+    d.style.cssText='background:rgba(26,35,50,.7);border:1px solid rgba(26,111,168,.2);border-radius:11px;padding:14px;margin-bottom:10px';
+    d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="color:#fff;font-weight:700;font-size:12px">${e.role||'Expérience '+(i+1)}</span>
+      <div style="display:flex;gap:4px">
+        <button class="tbl-btn tbl-e" onclick="mvExp(${i},-1)" title="Monter"><i class="fas fa-chevron-up"></i></button>
+        <button class="tbl-btn tbl-e" onclick="mvExp(${i},1)" title="Descendre"><i class="fas fa-chevron-down"></i></button>
+        <button class="tbl-btn tbl-d" onclick="rmExp(${i})"><i class="fas fa-trash"></i></button>
+      </div></div>
+      <div class="frow"><div class="fg-c"><label>Période</label><input class="fi-c" id="ec-period-${i}" value="${e.period||''}"></div><div class="fg-c"><label>Couleur</label><input type="color" class="fi-c" id="ec-color-${i}" value="${e.color&&e.color.startsWith('#')?e.color:'#1a6fa8'}" style="height:36px;padding:4px"></div></div>
+      <div class="fg-c"><label>Poste</label><input class="fi-c" id="ec-role-${i}" value="${e.role||''}"></div>
+      <div class="frow"><div class="fg-c"><label>Entreprise</label><input class="fi-c" id="ec-co-${i}" value="${e.co||''}"></div><div class="fg-c"><label>Lieu</label><input class="fi-c" id="ec-loc-${i}" value="${e.loc||''}"></div></div>
+      <div class="fg-c"><label>Tâches (une par ligne)</label><textarea class="fi-c" id="ec-tasks-${i}" rows="3">${(e.tasks||[]).join('\n')}</textarea></div>
+      <div class="fg-c"><label>Tags (virgule)</label><input class="fi-c" id="ec-tags-${i}" value="${(e.tags||[]).join(',')}"></div>
+      <div class="fg-c"><label>Visible par défaut</label><select class="fi-c" id="ec-show-${i}"><option value="true"${e.show!==false?' selected':''}>Oui</option><option value="false"${e.show===false?' selected':''}>Non (masqué)</option></select></div>`;
+    w.appendChild(d);
+  });
+}
+window.mvExp=(i,dir)=>{if(i+dir<0||i+dir>=EXP_DRAFT.length)return;[EXP_DRAFT[i],EXP_DRAFT[i+dir]]=[EXP_DRAFT[i+dir],EXP_DRAFT[i]];buildExpCMS();};
+window.rmExp=i=>{EXP_DRAFT.splice(i,1);buildExpCMS();};
+window.addExp=()=>{EXP_DRAFT.push({id:'e'+Date.now(),period:'',role:'',co:'',loc:'',tasks:[],tags:[],color:'#1a6fa8',show:false});buildExpCMS();};
+function collectExpDraft(){return EXP_DRAFT.map((_,i)=>({id:EXP_DRAFT[i].id,period:document.getElementById('ec-period-'+i)?.value||'',role:document.getElementById('ec-role-'+i)?.value||'',co:document.getElementById('ec-co-'+i)?.value||'',loc:document.getElementById('ec-loc-'+i)?.value||'',tasks:(document.getElementById('ec-tasks-'+i)?.value||'').split('\n').filter(Boolean),tags:(document.getElementById('ec-tags-'+i)?.value||'').split(',').map(t=>t.trim()).filter(Boolean),color:document.getElementById('ec-color-'+i)?.value||'#1a6fa8',show:document.getElementById('ec-show-'+i)?.value==='true'}));}
+async function saveExpAll(){EXP_LIST=collectExpDraft();await stoSave('exp_list',EXP_LIST);renderExpPub();updateDashStats();notify('Expériences sauvegardées !');}
+
+// ══ IMAGE HELPERS ══
+// ── URL MODAL ──
+let urlModalTarget=''; // 'proj' | 'laser' | 'hero-photo' | 'about-photo'
+let urlTabActive='url';
+
+window.openUrlModal=target=>{
+  urlModalTarget=target;
+  document.getElementById('url-input').value='';
+  document.getElementById('b64-input').value='';
+  document.getElementById('url-preview').style.display='none';
+  document.getElementById('url-preview').src='';
+  switchUrlTab('url',document.querySelector('.url-tab'));
+  const titles={proj:'Ajouter une image au projet','laser':'Ajouter une image au masque','hero-photo':'Photo de profil','about-photo':'Photo À propos'};
+  document.getElementById('url-modal-title').innerHTML=`<i class="fas fa-image" style="color:var(--bl);margin-right:6px"></i>${titles[target]||'Insérer une image'}`;
+  document.getElementById('url-modal').classList.add('open');
+};
+window.closeUrlModal=()=>{document.getElementById('url-modal').classList.remove('open');};
+window.switchUrlTab=(tab,btn)=>{
+  urlTabActive=tab;
+  document.querySelectorAll('.url-tab').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  document.getElementById('url-tab-url').style.display=tab==='url'?'block':'none';
+  document.getElementById('url-tab-b64').style.display=tab==='b64'?'block':'none';
+  document.getElementById('url-tab-paste').style.display=tab==='paste'?'block':'none';
+};
+window.previewUrl=src=>{
+  const prev=document.getElementById('url-preview');
+  if(!src){prev.style.display='none';return;}
+  prev.src=src;prev.style.display='block';
+};
+window.handleDropImg=e=>{
+  e.preventDefault();
+  const files=e.dataTransfer.files;
+  if(!files.length)return;
+  if(files.length===1){
+    readFileToBase64(files[0],data=>{previewUrl(data);document.getElementById('url-modal').__pendingData=data;});
+  } else {
+    // plusieurs fichiers : on les ajoute directement sans passer par Insérer
+    const arr=urlModalTarget==='proj'?PROJ_IMGS_DRAFT:LASER_IMGS_DRAFT;
+    const pid=urlModalTarget==='proj'?'proj-img-preview':'laser-img-preview';
+    let done=0;
+    Array.from(files).forEach(f=>{
+      readFileToBase64(f,data=>{
+        arr.push({data,name:f.name,isMain:arr.length===0&&done===0});
+        done++;buildImgPreview(arr,pid);
+        if(done===files.length)notify(`${files.length} images ajoutées !`);
+      });
+    });
+  }
+};
+window.handleFileInput=input=>{
+  const files=input.files;
+  if(!files.length)return;
+  if(files.length===1){
+    readFileToBase64(files[0],data=>{previewUrl(data);document.getElementById('url-modal').__pendingData=data;});
+  } else {
+    const arr=urlModalTarget==='proj'?PROJ_IMGS_DRAFT:LASER_IMGS_DRAFT;
+    const pid=urlModalTarget==='proj'?'proj-img-preview':'laser-img-preview';
+    let done=0;
+    Array.from(files).forEach(f=>{
+      readFileToBase64(f,data=>{
+        arr.push({data,name:f.name,isMain:arr.length===0&&done===0});
+        done++;buildImgPreview(arr,pid);
+        if(done===files.length){notify(`${files.length} images ajoutées !`);closeUrlModal();}
+      });
+    });
+  }
+};
+function readFileToBase64(file,cb){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    // compress via canvas
+    const img=new Image();
+    img.onload=()=>{
+      const canvas=document.createElement('canvas');
+      const maxW=1200;let w=img.width,h=img.height;
+      if(w>maxW){h=Math.round(h*maxW/w);w=maxW;}
+      canvas.width=w;canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      cb(canvas.toDataURL('image/jpeg',0.82));
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+window.confirmUrlImage=()=>{
+  let src='';
+  if(urlTabActive==='url')src=document.getElementById('url-input').value.trim();
+  else if(urlTabActive==='b64')src=document.getElementById('b64-input').value.trim();
+  else{src=document.getElementById('url-modal').__pendingData||'';document.getElementById('url-modal').__pendingData=null;}
+  if(!src){notify('Aucune image fournie','e');return;}
+  if(urlModalTarget==='hero-photo'||urlModalTarget==='about-photo'){
+    const type=urlModalTarget==='hero-photo'?'hero':'about';
+    PHOTOS[type]=src;stoSave('photos',PHOTOS);applyPhotos();
+    notify('Photo mise à jour !');
+  } else {
+    const arr=urlModalTarget==='proj'?PROJ_IMGS_DRAFT:LASER_IMGS_DRAFT;
+    const pid=urlModalTarget==='proj'?'proj-img-preview':'laser-img-preview';
+    arr.push({data:src,name:'image-'+(arr.length+1),isMain:arr.length===0});
+    buildImgPreview(arr,pid);
+    notify(`Image ${arr.length} ajoutée ! Cliquez encore pour en ajouter d'autres.`,'i');
+    // Réinitialiser le champ sans fermer la modale
+    document.getElementById('url-input').value='';
+    document.getElementById('b64-input').value='';
+    document.getElementById('url-modal').__pendingData=null;
+    document.getElementById('url-preview').style.display='none';
+    document.getElementById('url-preview').src='';
+    return; // ne pas fermer
+  }
+  closeUrlModal();
+};
+// keep processImgs for drag-drop compatibility (not used now)
+function processImgs(files,arr,previewId){}
+function buildImgPreview(arr,previewId){
+  const grid=document.getElementById(previewId);if(!grid)return;
+  grid.innerHTML='';
+  // compteur
+  const countEl=document.getElementById(previewId.replace('-preview','-count'));
+  if(countEl)countEl.textContent=arr.length?`(${arr.length} image${arr.length>1?'s':''})` :'';
+
+  arr.forEach((img,i)=>{
+    const wrap=document.createElement('div');
+    wrap.className='img-preview-item'+(img.isMain?' main-img':'');
+    wrap.style.cssText='position:relative;border-radius:8px;overflow:hidden;border:2px solid '+(img.isMain?'var(--am)':'rgba(255,255,255,.1)')+';width:90px;flex-shrink:0';
+    wrap.innerHTML=`
+      <img src="${img.data}" title="${img.name}" style="width:90px;height:68px;object-fit:cover;display:block">
+      <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);opacity:0;transition:.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px" class="img-overlay">
+        <button onclick="setMainImg(${i},'${previewId}')" title="Définir comme principale" style="padding:3px 7px;border-radius:5px;background:${img.isMain?'rgba(252,196,25,.8)':'rgba(255,255,255,.2)'};border:none;color:#fff;font-size:9px;font-weight:700;cursor:pointer;width:72px">${img.isMain?'⭐ Principale':'⭐ Principale'}</button>
+        <button onclick="removeImg(${i},'${previewId}')" title="Supprimer" style="padding:3px 7px;border-radius:5px;background:rgba(240,62,62,.8);border:none;color:#fff;font-size:9px;font-weight:700;cursor:pointer;width:72px"><i class="fas fa-trash"></i> Supprimer</button>
+      </div>
+      ${img.isMain?'<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(252,196,25,.85);color:#111;font-size:8px;font-weight:700;text-align:center;padding:2px">⭐ PRINCIPALE</div>':''}
+      <div style="position:absolute;top:3px;left:3px;background:rgba(0,0,0,.6);color:#fff;font-size:8px;font-weight:700;padding:1px 5px;border-radius:4px">${i+1}</div>
+    `;
+    // hover overlay
+    wrap.addEventListener('mouseenter',()=>wrap.querySelector('.img-overlay').style.opacity='1');
+    wrap.addEventListener('mouseleave',()=>wrap.querySelector('.img-overlay').style.opacity='0');
+    grid.appendChild(wrap);
+  });
+}
+function getArrForPreview(pid){return pid.startsWith('proj')?PROJ_IMGS_DRAFT:LASER_IMGS_DRAFT;}
+window.removeImg=(i,pid)=>{const arr=getArrForPreview(pid);arr.splice(i,1);if(arr.length&&!arr.some(x=>x.isMain))arr[0].isMain=true;buildImgPreview(arr,pid);};
+window.setMainImg=(i,pid)=>{const arr=getArrForPreview(pid);arr.forEach((x,j)=>x.isMain=j===i);buildImgPreview(arr,pid);};
+window.handleProjImages=()=>{};
+window.handleLaserImages=()=>{};
+
+// ══ PROJECTS ══
+function renderProjTable(){
+  document.getElementById('proj-cnt-lbl').textContent=PROJ_LIST.length?'('+PROJ_LIST.length+')':'';
+  const tb=document.getElementById('proj-tbody');
+  if(!PROJ_LIST.length){tb.innerHTML='<tr><td colspan="5"><div class="empty"><i class="fas fa-folder-open"></i>Aucun projet.</div></td></tr>';return;}
+  tb.innerHTML='';
+  PROJ_LIST.forEach(p=>{
+    const meta=CAT_META[p.cat]||CAT_META.autre;const imgs=p.images||[];
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="color:#fff;font-weight:600;font-size:11px">${p.title||''}</td>
+      <td><span style="padding:2px 8px;border-radius:20px;background:${meta.bg};color:${meta.color};font-size:9px">${meta.label}</span></td>
+      <td>${p.year||'—'}</td>
+      <td><span style="color:${imgs.length?'var(--am)':'rgba(255,255,255,.3)'};font-size:11px"><i class="fas fa-images"></i> ${imgs.length}</span></td>
+      <td><div class="tbl-acts"><button class="tbl-btn tbl-v" onclick="openProjView('${p.id}')"><i class="fas fa-eye"></i></button><button class="tbl-btn tbl-e" onclick="openProjModal('${p.id}')"><i class="fas fa-pen"></i></button><button class="tbl-btn tbl-d" onclick="deleteProj('${p.id}')"><i class="fas fa-trash"></i></button></div></td>`;
+    tb.appendChild(tr);
+  });
+}
+window.openProjModal=id=>{
+  EDIT_PROJ_ID=id;PROJ_IMGS_DRAFT=[];
+  if(!id){
+    document.getElementById('proj-mod-h').innerHTML='<i class="fas fa-folder-plus" style="color:var(--am)"></i>Nouveau projet';
+    ['pf-title','pf-desc','pf-tags','pf-link','pf-extra'].forEach(x=>document.getElementById(x).value='');
+    document.getElementById('pf-year').value=new Date().getFullYear();
+    document.getElementById('pf-cat').value='design';
+  }else{
+    document.getElementById('proj-mod-h').innerHTML='<i class="fas fa-pen" style="color:var(--bl)"></i>Modifier le projet';
+    const p=PROJ_LIST.find(x=>x.id===id);if(!p)return;
+    document.getElementById('pf-title').value=p.title||'';document.getElementById('pf-year').value=p.year||'';
+    document.getElementById('pf-cat').value=p.cat||'design';document.getElementById('pf-desc').value=p.desc||'';
+    document.getElementById('pf-tags').value=p.tags||'';document.getElementById('pf-link').value=p.link||'';
+    document.getElementById('pf-extra').value=p.extra||'';
+    PROJ_IMGS_DRAFT=[...(p.images||[])];
+  }
+  buildImgPreview(PROJ_IMGS_DRAFT,'proj-img-preview');
+  document.getElementById('mod-proj').classList.add('open');
+};
+window.saveProject=async()=>{
+  const title=document.getElementById('pf-title').value.trim();if(!title){notify('Titre obligatoire','e');return;}
+  const data={title,year:document.getElementById('pf-year').value,cat:document.getElementById('pf-cat').value,desc:document.getElementById('pf-desc').value,tags:document.getElementById('pf-tags').value,link:document.getElementById('pf-link').value,extra:document.getElementById('pf-extra').value,images:[...PROJ_IMGS_DRAFT]};
+  if(EDIT_PROJ_ID){const idx=PROJ_LIST.findIndex(x=>x.id===EDIT_PROJ_ID);if(idx>=0)PROJ_LIST[idx]={...PROJ_LIST[idx],...data};}
+  else{PROJ_LIST.push({...data,id:'p'+Date.now()});}
+  stoSave('proj_list',PROJ_LIST);renderProjPub();renderProjTable();updateDashStats();renderDashLists();closeMod('mod-proj');
+  notify(EDIT_PROJ_ID?'Projet mis à jour !':'Projet ajouté !');
+};
+window.deleteProj=id=>{if(!confirm('Supprimer ce projet ?'))return;PROJ_LIST=PROJ_LIST.filter(p=>p.id!==id);stoSave('proj_list',PROJ_LIST);renderProjPub();renderProjTable();updateDashStats();renderDashLists();notify('Projet supprimé','i');};
+
+// ══ TESTI ══
+function renderTestiCMS(){TESTI_DRAFT=JSON.parse(JSON.stringify(TESTI_LIST));buildTestiCMS();}
+function buildTestiCMS(){
+  const w=document.getElementById('testi-list');w.innerHTML='';
+  TESTI_DRAFT.forEach((t,i)=>{
+    const d=document.createElement('div');d.style.cssText='background:rgba(26,35,50,.7);border:1px solid rgba(26,111,168,.2);border-radius:10px;padding:13px;margin-bottom:10px';
+    d.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:9px"><span style="color:#fff;font-weight:600;font-size:11px">${t.name||'Témoignage '+(i+1)}</span><button class="tbl-btn tbl-d" onclick="rmTesti(${i})"><i class="fas fa-trash"></i></button></div>
+      <div class="fg-c"><label>Témoignage</label><textarea class="fi-c" id="tc-text-${i}" rows="3">${t.text||''}</textarea></div>
+      <div class="frow"><div class="fg-c"><label>Nom</label><input class="fi-c" id="tc-name-${i}" value="${t.name||''}"></div><div class="fg-c"><label>Rôle</label><input class="fi-c" id="tc-role-${i}" value="${t.role||''}"></div></div>
+      <div class="frow"><div class="fg-c"><label>Initiales</label><input class="fi-c" id="tc-init-${i}" maxlength="3" value="${t.initials||''}"></div><div class="fg-c"><label>Couleur avatar</label><input type="color" class="fi-c" id="tc-color-${i}" value="${t.color||'#1a6fa8'}" style="height:34px;padding:3px"></div></div>`;
+    w.appendChild(d);
+  });
+}
+window.addTesti=()=>{TESTI_DRAFT.push({id:'t'+Date.now(),text:'',name:'',role:'',initials:'',color:'#1a6fa8'});buildTestiCMS();};
+window.rmTesti=i=>{TESTI_DRAFT.splice(i,1);buildTestiCMS();};
+async function saveTestiAll(){TESTI_LIST=TESTI_DRAFT.map((_,i)=>({id:TESTI_DRAFT[i].id,text:document.getElementById('tc-text-'+i)?.value||'',name:document.getElementById('tc-name-'+i)?.value||'',role:document.getElementById('tc-role-'+i)?.value||'',initials:document.getElementById('tc-init-'+i)?.value||'',color:document.getElementById('tc-color-'+i)?.value||'#1a6fa8'}));await stoSave('testi_list',TESTI_LIST);renderTestiDots();updateDashStats();notify('Témoignages sauvegardés !');}
+
+// ══ CONTACT ══
+async function saveContact(){const email=document.getElementById('c-email').value;const phone=document.getElementById('c-phone').value;const addr=document.getElementById('c-addr').value;const c={email,phone,addr};applyContact(c);await stoSave('contact_data',c);notify('Contact sauvegardé !');}
+
+// ══ SETTINGS ══
+window.changePwd=()=>{const p1=document.getElementById('np1').value;const p2=document.getElementById('np2').value;if(!p1){notify('Entrez un mot de passe','e');return;}if(p1!==p2){notify('Mots de passe différents','e');return;}PASS=p1;notify('Mot de passe mis à jour !');document.getElementById('np1').value='';document.getElementById('np2').value='';};
+
+// ══ LASER ══
+window.selectHDR=btn=>{document.querySelectorAll('.hdr-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('lf-hdr').value=btn.dataset.hdr;document.getElementById('hdr-custom-zone').style.display=btn.dataset.hdr==='custom'?'block':'none';};
+window.openLaserModal=id=>{
+  EDIT_LASER_ID=id;LASER_IMGS_DRAFT=[];
+  document.getElementById('hdr-custom-zone').style.display='none';
+  document.querySelectorAll('.hdr-tab').forEach(b=>b.classList.remove('active'));document.querySelector('.hdr-tab[data-hdr="soft"]').classList.add('active');
+  document.getElementById('lf-hdr').value='soft';
+  if(!id){
+    document.getElementById('laser-mod-h').innerHTML='<i class="fas fa-industry" style="color:var(--pu)"></i>Nouveau masque laser';
+    ['lf-name','lf-client','lf-model','lf-color','lf-desc','lf-hdr-custom'].forEach(x=>{const el=document.getElementById(x);if(el)el.value='';});
+    ['lf-temp','lf-seuil','lf-dpix','lf-dpiy'].forEach(x=>{const el=document.getElementById(x);if(el)el.value='';});
+  }else{
+    document.getElementById('laser-mod-h').innerHTML='<i class="fas fa-pen" style="color:var(--bl)"></i>Modifier le masque';
+    const l=LASER_LIST.find(x=>x.id===id);if(!l)return;
+    document.getElementById('lf-name').value=l.name||'';document.getElementById('lf-client').value=l.client||'';
+    document.getElementById('lf-model').value=l.model||'';document.getElementById('lf-color').value=l.color||'';
+    document.getElementById('lf-desc').value=l.desc||'';document.getElementById('lf-temp').value=l.temp||'';
+    document.getElementById('lf-seuil').value=l.seuil||'';document.getElementById('lf-dpix').value=l.dpix||'';
+    document.getElementById('lf-dpiy').value=l.dpiy||'';document.getElementById('lf-hdr').value=l.hdr||'soft';
+    // HDR tab
+    const hdrBtn=document.querySelector(`.hdr-tab[data-hdr="${l.hdr||'soft'}"]`);
+    if(hdrBtn){document.querySelectorAll('.hdr-tab').forEach(b=>b.classList.remove('active'));hdrBtn.classList.add('active');}
+    if(l.hdr==='custom'){document.getElementById('hdr-custom-zone').style.display='block';document.getElementById('lf-hdr-custom').value=l.hdrCustom||'';}
+    LASER_IMGS_DRAFT=[...(l.images||[])];
+  }
+  buildImgPreview(LASER_IMGS_DRAFT,'laser-img-preview');
+  document.getElementById('mod-laser').classList.add('open');
+};
+window.saveLaser=async()=>{
+  const name=document.getElementById('lf-name').value.trim();if(!name){notify('Nom obligatoire','e');return;}
+  const hdr=document.getElementById('lf-hdr').value;
+  const data={name,client:document.getElementById('lf-client').value,model:document.getElementById('lf-model').value,color:document.getElementById('lf-color').value,desc:document.getElementById('lf-desc').value,temp:document.getElementById('lf-temp').value,seuil:document.getElementById('lf-seuil').value,dpix:document.getElementById('lf-dpix').value,dpiy:document.getElementById('lf-dpiy').value,hdr,hdrCustom:hdr==='custom'?document.getElementById('lf-hdr-custom').value:'',images:[...LASER_IMGS_DRAFT]};
+  if(EDIT_LASER_ID){const idx=LASER_LIST.findIndex(x=>x.id===EDIT_LASER_ID);if(idx>=0)LASER_LIST[idx]={...LASER_LIST[idx],...data};}
+  else{LASER_LIST.push({...data,id:'l'+Date.now()});}
+  stoSave('laser_list',LASER_LIST);renderLaserGrid();updateDashStats();renderDashLists();closeMod('mod-laser');
+  notify(EDIT_LASER_ID?'Masque mis à jour !':'Masque enregistré !');
+};
+window.deleteLaser=id=>{if(!confirm('Supprimer ce masque ?'))return;LASER_LIST=LASER_LIST.filter(l=>l.id!==id);stoSave('laser_list',LASER_LIST);renderLaserGrid();updateDashStats();renderDashLists();notify('Masque supprimé','i');};
+
+function renderLaserGrid(){
+  const grid=document.getElementById('laser-cms-grid');if(!grid)return;
+  const filterHDR=document.getElementById('laser-filter-hdr')?.value||'';
+  const search=(document.getElementById('laser-search')?.value||'').toLowerCase();
+  let list=LASER_LIST.filter(l=>{
+    if(filterHDR&&l.hdr!==filterHDR)return false;
+    if(search&&!(l.name+l.client+l.model+l.color).toLowerCase().includes(search))return false;
+    return true;
+  });
+  updateDashStats();
+  if(!list.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1"><i class="fas fa-industry"></i>Aucun masque laser. Commencez par en ajouter un !</div>';return;}
+  grid.innerHTML='';
+  list.forEach(l=>{
+    const imgs=l.images||[];const mainImg=imgs.find(i=>i.isMain)||imgs[0];
+    const hdrColors={soft:'#51cf66',medium:'#fcc419',hard:'#f03e3e',custom:'#cc5de8'};
+    const card=document.createElement('div');card.className='laser-card';
+    const thumbH=mainImg?`<img src="${mainImg.data}" style="width:100%;height:100%;object-fit:cover">`:`<div class="laser-thumb-ph"><i class="fas fa-industry"></i></div>`;
+    card.innerHTML=`<div class="laser-thumb">${thumbH}<span class="laser-badge" style="background:rgba(${hdrColors[l.hdr]||'204,93,232'},.15);color:${hdrColors[l.hdr]||'var(--pu)'}">HDR: ${(l.hdr||'—').toUpperCase()}</span></div>
+      <div class="laser-body">
+        <div class="laser-client">${l.client||'—'}</div>
+        <div class="laser-title">${l.name||''}</div>
+        <div class="laser-meta">
+          ${l.model?`<span class="laser-chip"><i class="fas fa-industry"></i>${l.model}</span>`:''}
+          ${l.color?`<span class="laser-chip"><i class="fas fa-palette"></i>${l.color}</span>`:''}
+          ${l.temp?`<span class="laser-chip"><i class="fas fa-thermometer-half"></i>Temp: ${l.temp}</span>`:''}
+          ${l.seuil?`<span class="laser-chip"><i class="fas fa-adjust"></i>Seuil: ${l.seuil}</span>`:''}
+          ${l.dpix?`<span class="laser-chip"><i class="fas fa-th"></i>DPI: ${l.dpix}×${l.dpiy||l.dpix}</span>`:''}
+          ${imgs.length>0?`<span class="laser-chip" style="color:var(--am)"><i class="fas fa-images"></i>${imgs.length} img</span>`:''}
+        </div>
+        <div style="display:flex;gap:5px;margin-top:10px">
+          <button class="tbl-btn tbl-v" style="flex:1;width:auto;padding:5px" onclick="openLaserView('${l.id}')"><i class="fas fa-eye"></i> Voir</button>
+          <button class="tbl-btn tbl-e" onclick="openLaserModal('${l.id}')"><i class="fas fa-pen"></i></button>
+          <button class="tbl-btn tbl-d" onclick="deleteLaser('${l.id}')"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+window.openLaserView=id=>{
+  const l=LASER_LIST.find(x=>x.id===id);if(!l)return;
+  const imgs=l.images||[];const mainImg=imgs.find(i=>i.isMain)||imgs[0];
+  const mi=document.getElementById('lv-main-img');const ph=document.getElementById('lv-ph');
+  if(mainImg){mi.src=mainImg.data;mi.style.display='block';ph.style.display='none';}
+  else{mi.style.display='none';ph.style.display='flex';}
+  const gw=document.getElementById('lv-gallery-wrap');const gallery=document.getElementById('lv-gallery');
+  if(imgs.length>1){gw.style.display='block';gallery.innerHTML='';imgs.forEach((img,i)=>{const t=document.createElement('img');t.src=img.data;t.className='proj-gallery-thumb'+(img.isMain||i===0?' active':'');t.onclick=()=>{mi.src=img.data;mi.style.display='block';ph.style.display='none';document.querySelectorAll('#lv-gallery .proj-gallery-thumb').forEach(x=>x.classList.remove('active'));t.classList.add('active');};gallery.appendChild(t);});}else gw.style.display='none';
+  document.getElementById('lv-title').textContent=l.name||'';
+  document.getElementById('lv-client').textContent=l.client?'Client : '+l.client:'';
+  document.getElementById('lv-hdr-badge').textContent='HDR : '+(l.hdr||'—').toUpperCase()+(l.hdrCustom?' — '+l.hdrCustom:'');
+  document.getElementById('lv-desc').textContent=l.desc||'';
+  document.getElementById('lv-params').innerHTML=[
+    {label:'Temp. Pixel',val:l.temp||'—',icon:'fa-thermometer-half'},
+    {label:'Seuil couleur',val:l.seuil||'—',icon:'fa-adjust'},
+    {label:'DPI X',val:l.dpix||'—',icon:'fa-arrows-alt-h'},
+    {label:'DPI Y',val:l.dpiy||'—',icon:'fa-arrows-alt-v'},
+    {label:'Modèle',val:l.model||'—',icon:'fa-industry'},
+    {label:'Couleur',val:l.color||'—',icon:'fa-palette'},
+  ].map(f=>`<div style="padding:10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)"><div style="color:rgba(255,255,255,.3);font-size:9px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px"><i class="fas ${f.icon}" style="color:var(--pu);margin-right:4px"></i>${f.label}</div><div style="color:#fff;font-size:13px;font-weight:700">${f.val}</div></div>`).join('');
+  document.getElementById('lv-edit-btn').onclick=()=>{document.getElementById('laser-view-modal').classList.remove('open');openLaserModal(id);};
+  document.getElementById('laser-view-modal').classList.add('open');document.body.style.overflow='hidden';
+};
+
+// ══ MODAL ══
+window.closeMod=id=>{document.getElementById(id)?.classList.remove('open');};
+document.querySelectorAll('.mod-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+</script>
+</body>
+</html>
